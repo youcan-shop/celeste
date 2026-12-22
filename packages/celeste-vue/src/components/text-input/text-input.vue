@@ -2,7 +2,7 @@
 import type { InputHTMLAttributes, StyleValue } from 'vue';
 import clsx from 'clsx';
 import { Primitive } from 'reka-ui';
-import { computed } from 'vue';
+import { computed, useTemplateRef } from 'vue';
 import { uid } from '@/utils/crypto';
 import TextInputButton from './text-input-button.vue';
 
@@ -29,6 +29,7 @@ const props = withDefaults(defineProps<TextInputProps>(), {
 const id = computed(() => props.id || uid());
 
 const modelValue = defineModel<string | number>();
+const input = useTemplateRef('input');
 
 const showClearButton = computed(() => {
   return props.type === 'search' && modelValue.value && String(modelValue.value).length > 0;
@@ -36,6 +37,7 @@ const showClearButton = computed(() => {
 
 function clearInput() {
   modelValue.value = '';
+  input.value?.focus();
 }
 </script>
 
@@ -66,6 +68,7 @@ function clearInput() {
 
     <input
       :id="id"
+      ref="input"
       v-model="modelValue"
       v-bind="$attrs"
       :type="type"
