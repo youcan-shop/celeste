@@ -41,10 +41,8 @@ export function defineColorModel(props: useTinyColorModelProps, emit: any): Writ
   return tinyColorRef;
 }
 
-function transformToOriginalInputFormat(color: tinycolor.Instance, originalFormat?: TinyColorFormat): any {
-  if (originalFormat === 'hex' && color.getAlpha() < 1) {
-    return color.toString('hex8');
-  }
+export function transformToOriginalInputFormat(color: tinycolor.Instance, originalFormat: string): string {
+  const format = (originalFormat || 'hex') as TinyColorFormat;
 
-  return color.toString(originalFormat);
+  return color.toString(format === 'hex' && color.getAlpha() < 1 ? 'hex8' : format);
 }
