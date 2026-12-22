@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
-import type { AvatarSize } from './context';
 import clsx from 'clsx';
 import { AvatarFallback, AvatarImage, AvatarRoot } from 'reka-ui';
 import { computed } from 'vue';
@@ -9,7 +8,7 @@ import { injectAvatarGroupContext } from './context';
 export interface AvatarProps {
   src?: string;
   name?: string;
-  size?: AvatarSize;
+  size?: 20 | 24 | 32 | 40 | 48 | 56 | 64 | 72 | 80;
   color?: 'gray' | 'yellow' | 'blue' | 'sky' | 'purple' | 'red';
   status?: 'online' | 'offline' | 'busy' | 'away';
   class?: HTMLAttributes['class'];
