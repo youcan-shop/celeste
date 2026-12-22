@@ -4,7 +4,6 @@ import type { HTMLAttributes } from 'vue';
 import { reactiveOmit } from '@vueuse/core';
 import clsx from 'clsx';
 import { PinInputRoot, useForwardPropsEmits } from 'reka-ui';
-import { useDirection } from '@/composables/use-direction';
 
 export type PinInputType = 'text' | 'number';
 
@@ -13,6 +12,7 @@ const props = withDefaults(defineProps<PinInputRootProps<Type> & {
   hasError?: boolean;
 }>(), {
   modelValue: () => [] as any,
+  dir: 'ltr',
   hasError: false,
 });
 const emits = defineEmits<PinInputRootEmits<Type>>();
@@ -20,8 +20,6 @@ const emits = defineEmits<PinInputRootEmits<Type>>();
 const delegatedProps = reactiveOmit(props, 'class', 'hasError');
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
-
-const dir = useDirection(() => props.dir);
 </script>
 
 <template>
@@ -29,7 +27,6 @@ const dir = useDirection(() => props.dir);
     v-bind="forwarded"
     :class="clsx('celeste-digit-input', props.class)"
     :data-error="hasError"
-    :dir="dir"
   >
     <slot />
   </PinInputRoot>
