@@ -174,13 +174,15 @@ function validateHexInput(event: Event) {
 }
 
 function inputChangeHex(event: Event) {
-  const colorInput = (event.target as HTMLInputElement)?.value;
+  const input = event.target as HTMLInputElement;
+  const color = tinycolor(input.value);
 
-  if (!colorInput) {
+  if (!color.isValid()) {
+    input.value = hex.value;
     return;
   }
 
-  tinyColorRef.value = tinycolor(colorInput);
+  tinyColorRef.value = color.setAlpha(tinyColorRef.value.getAlpha());
 }
 
 function inputChangeRGB(event: Event, key: RGBKey) {
