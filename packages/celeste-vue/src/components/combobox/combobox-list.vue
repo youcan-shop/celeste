@@ -27,6 +27,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
       v-bind="forwarded"
       :class="clsx('celeste-dropdown-content', props.class)"
     >
+      <slot name="header" />
       <ComboboxViewport class="celeste-dropdown-items-viewport">
         <slot />
       </ComboboxViewport>
