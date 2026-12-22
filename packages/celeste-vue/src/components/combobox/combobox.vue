@@ -219,13 +219,17 @@ function itemProps(option: ComboboxItemPropsType) {
 
       <ComboboxVirtualizer
         v-if="virtual"
-        v-slot="{ option }"
+        v-slot="{ option, virtualizer, virtualItem }"
         class="celeste-dropdown-virtualizer"
         :options="filteredOptions"
         :estimate-size="34"
         :text-content="(option: ComboboxItemPropsType) => option.label"
       >
-        <ComboboxItem v-bind="itemProps(option)" class="celeste-dropdown-item-virtual">
+        <ComboboxItem
+          v-bind="itemProps(option)"
+          :ref="(item: any) => item && virtualizer.resizeItem(virtualItem.index, item.$el.offsetHeight + 2)"
+          class="celeste-dropdown-item-virtual"
+        >
           <template v-if="option.icon || option.image" #prefix>
             <i v-if="option.icon" :class="option.icon" />
             <img
