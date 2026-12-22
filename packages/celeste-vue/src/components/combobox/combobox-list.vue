@@ -27,6 +27,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
       v-bind="forwarded"
       :class="clsx('celeste-dropdown-content', props.class)"
     >
+      <slot name="header" />
       <ComboboxViewport class="celeste-dropdown-items-viewport">
         <slot />
       </ComboboxViewport>
@@ -72,10 +73,6 @@ div:deep(.celeste-dropdown-items-viewport) {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-2);
-
-  &:has(.celeste-dropdown-inner-input:not(.sr-only)) {
-    scroll-padding-top: var(--spacing-40);
-  }
 }
 
 @keyframes slide-up-and-fade {

@@ -202,14 +202,16 @@ function itemProps(option: ComboboxItemPropsType) {
     </ComboboxAnchor>
 
     <ComboboxList>
-      <div class="celeste-dropdown-inner-input" :class="{ 'sr-only': !searchable }">
-        <ComboboxInput
-          v-model="searchTerm"
-          :searchable="searchable"
-          :placeholder="searchPlaceholder"
-        />
-        <ComboboxSeparator v-if="searchable" />
-      </div>
+      <template #header>
+        <div class="celeste-dropdown-inner-input" :class="{ 'sr-only': !searchable }">
+          <ComboboxInput
+            v-model="searchTerm"
+            :searchable="searchable"
+            :placeholder="searchPlaceholder"
+          />
+          <ComboboxSeparator v-if="searchable" />
+        </div>
+      </template>
 
       <ComboboxEmpty>
         <template v-if="emptyLabel" #default>
@@ -331,12 +333,8 @@ function itemProps(option: ComboboxItemPropsType) {
 
 .celeste-dropdown-inner-input {
   display: flex;
-  position: sticky;
-  z-index: 50;
-  top: 0;
   flex-direction: column;
   gap: var(--spacing-2);
-  background-color: var(--color-bg-white-0);
 
   &.sr-only {
     position: absolute;
