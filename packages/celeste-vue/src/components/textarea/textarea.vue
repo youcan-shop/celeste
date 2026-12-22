@@ -1,17 +1,24 @@
 <script setup lang="ts">
-import type { TextareaHTMLAttributes } from 'vue';
+import type { StyleValue, TextareaHTMLAttributes } from 'vue';
 import clsx from 'clsx';
 
 export interface TextAreaProps {
   class?: TextareaHTMLAttributes['class'];
+  style?: StyleValue;
   placeholder?: string;
   showCount?: boolean;
   disabled?: boolean;
+  hasError?: boolean;
   maxLength?: TextareaHTMLAttributes['maxlength'];
 }
 
+defineOptions({
+  inheritAttrs: false,
+});
+
 const props = withDefaults(defineProps<TextAreaProps>(), {
   disabled: false,
+  hasError: false,
   placeholder: 'Placeholder',
   showCount: true,
 });
@@ -25,6 +32,8 @@ const modelValue = defineModel<string>();
       'celeste-textarea-wrapper',
       props.class,
     )"
+    :style="style"
+    :has-error="hasError"
     :aria-disabled="disabled"
     @click="$el.querySelector('textarea')?.focus()"
   >
@@ -104,8 +113,16 @@ const modelValue = defineModel<string>();
     }
   }
 
-  &[error='true'] {
-    border: 1px solid var(--color-state-error-base);
+  &[has-error='true']:not([aria-disabled='true']) {
+    &,
+    &:hover,
+    &:focus-within {
+      border-color: var(--color-state-error-base);
+    }
+
+    &:focus-within {
+      box-shadow: var(--shadow-buttons-error-focus);
+    }
 
     .celeste-textarea-count {
       color: var(--color-state-error-base);

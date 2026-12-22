@@ -25,3 +25,11 @@ export const Default: Story = {
     `,
   }),
 };
+
+export const HasError: Story = {
+  ...Default,
+  args: {
+    hasError: true,
+    maxLength: 200,
+  },
+};
