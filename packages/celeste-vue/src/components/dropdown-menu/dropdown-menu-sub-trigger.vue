@@ -36,6 +36,7 @@ const forwardedProps = useForwardProps(delegatedProps);
   display: flex;
   position: relative;
   box-sizing: border-box;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   min-height: 32px;

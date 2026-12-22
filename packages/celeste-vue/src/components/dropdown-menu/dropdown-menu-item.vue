@@ -36,6 +36,7 @@ const forwardedProps = useForwardProps(delegatedProps);
 .celeste-dropdown-menu-item {
   display: flex;
   box-sizing: border-box;
+  flex-shrink: 0;
   align-items: center;
   min-height: 32px;
   padding: var(--spacing-6) var(--spacing-8);
