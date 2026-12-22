@@ -139,6 +139,7 @@ function clearInput() {
   &[size='sm'] {
     --input-gap: var(--spacing-8);
     --input-height: 36px;
+    --input-icon-size: 16px;
     --input-radius: var(--radius-8);
     --input-padding: var(--spacing-10);
     --input-affix-padding: var(--spacing-10);

@@ -8,7 +8,7 @@ import { useDelegatedProps } from '@/composables/use-delegated-props';
 const props = withDefaults(defineProps<SelectContentProps & {
   class?: HTMLAttributes['class'];
   width?: 'full' | 'fit';
-}>(), { width: 'full' });
+}>(), { width: 'full', sideOffset: 8 });
 const emits = defineEmits<SelectContentEmits>();
 
 const delegatedProps = useDelegatedProps(props, 'class');
@@ -35,29 +35,19 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
   z-index: 50;
   max-height: var(--reka-select-content-available-height);
   overflow-y: scroll;
-  animation: var(--animation-fast) forwards;
+  animation: open var(--animation-fast) forwards;
   border: 1px solid var(--color-stroke-soft-200);
-  border-radius: var(--radius-12);
+  border-radius: var(--radius-10);
   background-color: var(--color-bg-white-0);
   box-shadow: var(--shadow-regular-md);
   scale: 0.98;
-
-  &[data-side='top'] {
-    margin-block-start: var(--spacing-4);
-    animation-name: open-top;
-  }
-
-  &[data-side='bottom'] {
-    margin-block-end: var(--spacing-4);
-    animation-name: open-bottom;
-  }
 
   &[width='full'] {
     width: var(--reka-select-trigger-width);
   }
 
   .celeste-select-view-port {
-    padding: var(--spacing-6);
+    padding: var(--spacing-4);
   }
 
   .celeste-select-view-port,
@@ -68,17 +58,9 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
   }
 }
 
-@keyframes open-bottom {
+@keyframes open {
   to {
     scale: 1;
-    margin-block-start: var(--spacing-8);
-  }
-}
-
-@keyframes open-top {
-  to {
-    scale: 1;
-    margin-block-end: var(--spacing-8);
   }
 }
 </style>

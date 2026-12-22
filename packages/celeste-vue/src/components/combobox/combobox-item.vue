@@ -97,8 +97,8 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
   flex-shrink: 0;
   align-items: center;
   min-height: 32px;
-  padding: var(--spacing-6) var(--spacing-8);
-  padding-inline-end: var(--spacing-36);
+  padding: var(--spacing-6);
+  padding-inline-end: var(--spacing-28);
   transition-property: background-color;
   transition-duration: var(--animation-fast);
   transition-timing-function: ease-out;
@@ -168,10 +168,10 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
   &-indicator {
     position: absolute;
     top: 50%;
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     transform: translateY(-50%);
-    inset-inline-end: var(--spacing-8);
+    inset-inline-end: var(--spacing-6);
   }
 
   &-disabled {

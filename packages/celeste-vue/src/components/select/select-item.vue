@@ -26,7 +26,7 @@ const delegatedProps = useDelegatedProps(props, 'class');
   align-items: center;
   justify-content: space-between;
   min-height: 32px;
-  padding: var(--spacing-6) var(--spacing-8);
+  padding: var(--spacing-6);
   gap: var(--spacing-4);
   border-radius: var(--radius-6);
   outline: 2px solid transparent;

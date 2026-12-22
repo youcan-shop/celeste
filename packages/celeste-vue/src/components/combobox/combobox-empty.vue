@@ -26,7 +26,7 @@ const delegatedProps = computed(() => {
   box-sizing: border-box;
   align-items: center;
   min-height: 32px;
-  padding: var(--spacing-6) var(--spacing-8);
+  padding: var(--spacing-6);
   color: var(--color-text-sub-600);
   font: var(--paragraph-sm);
 }

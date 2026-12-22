@@ -65,8 +65,8 @@ const forwarded = useForwardProps(delegatedProps);
   cursor: pointer;
 
   :deep(i) {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     color: var(--color-icon-soft-400);
   }
 
