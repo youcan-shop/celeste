@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
-import type { ColorKey, HSBKey, HSLKey, RGBKey } from '@/utils/color';
+import type { ColorKey } from '@/utils/color';
 import { useForwardPropsEmits } from 'reka-ui';
 import tinycolor from 'tinycolor2';
 import { computed, ref, watch } from 'vue';
@@ -9,9 +9,9 @@ import { clamp, COLOR_NUMBER_VALIDATION_PATTERN, getColorConstraints, HEX_VALIDA
 import { Button } from '../button';
 import { Popover, PopoverContent, PopoverTrigger } from '../popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../select';
-import { TextInput } from '../text-input';
 import { ColorArea, HueSlider } from './';
 import AlphaSlider from './alpha-slider.vue';
+import ColorField from './color-field.vue';
 import ColorSwatch from './color-swatch.vue';
 import { defineColorModel, transformToOriginalInputFormat } from './composable/use-color-model';
 
@@ -61,6 +61,24 @@ const props = withDefaults(defineProps<ColorPickerProps>(), {
 
 const emit = defineEmits<ColorPickerEmits>();
 
+const FORMAT_KEYS: Record<ColorFormat, ColorKey[]> = {
+  hex: ['a'],
+  rgb: ['r', 'g', 'b', 'a'],
+  hsl: ['h', 's', 'l', 'a'],
+  hsb: ['h', 's', 'v', 'a'],
+};
+
+const COLOR_FIELDS: Record<ColorKey, { name: string; unit: string }> = {
+  r: { name: 'red', unit: '' },
+  g: { name: 'green', unit: '' },
+  b: { name: 'blue', unit: '' },
+  h: { name: 'hue', unit: '°' },
+  s: { name: 'saturation', unit: '%' },
+  l: { name: 'lightness', unit: '%' },
+  v: { name: 'brightness', unit: '%' },
+  a: { name: 'alpha', unit: '%' },
+};
+
 const delegatedProps = useDelegatedProps(props, 'class');
 const forwarded = useForwardPropsEmits(delegatedProps, emit);
 
@@ -70,34 +88,7 @@ const hueRef = ref(tinyColorRef.value.toHsl().h);
 const currentColorFormat = ref(props.defaultFormat || 'hex');
 const eyeDropper = ref<EyeDropper | null>(null);
 
-const hex = computed({
-  get: () => tinyColorRef.value.toHexString().toUpperCase(),
-  set: () => {},
-});
-
-const rgb = computed(() => {
-  return tinyColorRef.value.toRgb();
-});
-
-const hsl = computed(() => {
-  const { h, s, l } = tinyColorRef.value.toHsl();
-
-  return {
-    h: `${h.toFixed()}°`,
-    s: `${(s * 100).toFixed()}%`,
-    l: `${(l * 100).toFixed()}%`,
-    a: tinyColorRef.value.getAlpha(),
-  };
-});
-
-const hsv = computed(() => {
-  const { h, s, v } = tinyColorRef.value.toHsv();
-  return {
-    h: `${h.toFixed()}°`,
-    s: `${(s * 100).toFixed()}%`,
-    v: `${(v * 100).toFixed()}%`,
-  };
-});
+const hex = computed(() => tinyColorRef.value.toHexString().toUpperCase());
 
 watch(tinyColorRef, (tinyColorInstance) => {
   const newHue = tinyColorInstance.toHsl().h;
@@ -132,7 +123,7 @@ function getCurrentColorValue(key: ColorKey) {
   let currentValue = 0;
 
   if (key === 'r' || key === 'g' || key === 'b') {
-    currentValue = rgb.value[key];
+    currentValue = tinyColorRef.value.toRgb()[key];
   }
   else if (key === 'h') {
     currentValue = tinyColorRef.value.toHsl().h;
@@ -173,28 +164,16 @@ function validateHexInput(event: Event) {
   }
 }
 
-function inputChangeHex(event: Event) {
-  const input = event.target as HTMLInputElement;
-  const color = tinycolor(input.value);
+function inputChangeHex(text: string) {
+  const color = tinycolor(text);
 
-  if (!color.isValid()) {
-    input.value = hex.value;
-    return;
+  if (color.isValid()) {
+    tinyColorRef.value = color.setAlpha(tinyColorRef.value.getAlpha());
   }
-
-  tinyColorRef.value = color.setAlpha(tinyColorRef.value.getAlpha());
 }
 
-function inputChangeRGB(event: Event, key: RGBKey) {
-  const value = Number((event.target as HTMLInputElement)?.value);
-  const currentRgb = rgb.value;
-  const newRgb = { ...currentRgb, [key]: value };
-
-  tinyColorRef.value = tinycolor(newRgb);
-}
-
-function inputChangeColor(event: Event, key: HSLKey | HSBKey) {
-  const value = truncColorValue((event.target as HTMLInputElement).value);
+function inputChangeColor(text: string, key: ColorKey) {
+  const value = truncColorValue(text);
 
   if (Number.isNaN(value)) {
     return;
@@ -204,24 +183,13 @@ function inputChangeColor(event: Event, key: HSLKey | HSBKey) {
   tinyColorRef.value = withColorValue(key, clamp(value, min, max));
 }
 
-function inputChangeAlpha(event: Event) {
-  const alphaInput = (event.target as HTMLInputElement)?.value;
-  const alphaValue = truncColorValue(alphaInput) / 100;
-
-  if (Number.isNaN(alphaValue)) {
-    return;
-  }
-
-  tinyColorRef.value = tinyColorRef.value.clone().setAlpha(Math.max(0, Math.min(1, alphaValue)));
-}
-
 function withColorValue(key: ColorKey, value: number) {
   if (key === 'a') {
     return tinyColorRef.value.clone().setAlpha(value / 100);
   }
 
   if (key === 'r' || key === 'g' || key === 'b') {
-    return tinycolor({ ...rgb.value, [key]: value });
+    return tinycolor({ ...tinyColorRef.value.toRgb(), [key]: value });
   }
 
   return tinycolor({
@@ -301,156 +269,25 @@ function handleColorValueKeyDown(event: KeyboardEvent, key: ColorKey) {
                 <i class="i-celeste-sip-line" />
               </Button>
               <div class="celeste-color-format-inputs">
-                <template v-if="currentColorFormat === 'hex'">
-                  <TextInput
-                    v-model="hex"
-                    autocomplete="off"
-                    name="hex"
-                    placeholder="#FFFFFF"
-                    type="text"
-                    class="color-input"
-                    size="xs"
-                    @beforeinput="validateHexInput"
-                    @focusout="inputChangeHex"
-                    @keydown.enter.prevent="inputChangeHex"
-                  />
-                </template>
-                <template v-else-if="currentColorFormat === 'rgb'">
-                  <TextInput
-                    v-model="rgb.r"
-                    autocomplete="off"
-                    name="red"
-                    type="text"
-                    class="color-input"
-                    size="xs"
-                    @beforeinput="validateInput"
-                    @focusout="e => inputChangeRGB(e, 'r')"
-                    @keydown.enter.prevent="e => inputChangeRGB(e, 'r')"
-                    @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 'r')"
-                    @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 'r')"
-                  />
-                  <TextInput
-                    v-model="rgb.g"
-                    autocomplete="off"
-                    name="green"
-                    type="text"
-                    class="color-input"
-                    size="xs"
-                    @beforeinput="validateInput"
-                    @focusout="e => inputChangeRGB(e, 'g')"
-                    @keydown.enter.prevent="e => inputChangeRGB(e, 'g')"
-                    @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 'g')"
-                    @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 'g')"
-                  />
-                  <TextInput
-                    v-model="rgb.b"
-                    autocomplete="off"
-                    name="blue"
-                    type="text"
-                    class="color-input"
-                    size="xs"
-                    @beforeinput="validateInput"
-                    @focusout="e => inputChangeRGB(e, 'b')"
-                    @keydown.enter.prevent="e => inputChangeRGB(e, 'b')"
-                    @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 'b')"
-                    @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 'b')"
-                  />
-                </template>
-                <template v-else-if="currentColorFormat === 'hsl'">
-                  <TextInput
-                    v-model="hsl.h"
-                    autocomplete="off"
-                    name="hue"
-                    type="text"
-                    class="color-input"
-                    size="xs"
-                    @beforeinput="validateInput"
-                    @focusout="e => inputChangeColor(e, 'h')"
-                    @keydown.enter.prevent="e => inputChangeColor(e, 'h')"
-                    @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 'h')"
-                    @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 'h')"
-                  />
-                  <TextInput
-                    v-model="hsl.s"
-                    autocomplete="off"
-                    name="saturation"
-                    type="text"
-                    class="color-input"
-                    size="xs"
-                    @beforeinput="validateInput"
-                    @focusout="e => inputChangeColor(e, 's')"
-                    @keydown.enter.prevent="e => inputChangeColor(e, 's')"
-                    @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 's')"
-                    @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 's')"
-                  />
-                  <TextInput
-                    v-model="hsl.l"
-                    autocomplete="off"
-                    name="lightness"
-                    type="text"
-                    class="color-input"
-                    size="xs"
-                    @beforeinput="validateInput"
-                    @focusout="e => inputChangeColor(e, 'l')"
-                    @keydown.enter.prevent="e => inputChangeColor(e, 'l')"
-                    @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 'l')"
-                    @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 'l')"
-                  />
-                </template>
-                <template v-else-if="currentColorFormat === 'hsb'">
-                  <TextInput
-                    v-model="hsv.h"
-                    autocomplete="off"
-                    name="hue"
-                    type="text"
-                    class="color-input"
-                    size="xs"
-                    @beforeinput="validateInput"
-                    @focusout="e => inputChangeColor(e, 'h')"
-                    @keydown.enter.prevent="e => inputChangeColor(e, 'h')"
-                    @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 'h')"
-                    @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 'h')"
-                  />
-                  <TextInput
-                    v-model="hsv.s"
-                    autocomplete="off"
-                    name="saturation"
-                    type="text"
-                    class="color-input"
-                    size="xs"
-                    @beforeinput="validateInput"
-                    @focusout="e => inputChangeColor(e, 's')"
-                    @keydown.enter.prevent="e => inputChangeColor(e, 's')"
-                    @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 's')"
-                    @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 's')"
-                  />
-                  <TextInput
-                    v-model="hsv.v"
-                    autocomplete="off"
-                    name="brightness"
-                    type="text"
-                    class="color-input"
-                    size="xs"
-                    @beforeinput="validateInput"
-                    @focusout="e => inputChangeColor(e, 'v')"
-                    @keydown.enter.prevent="e => inputChangeColor(e, 'v')"
-                    @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 'v')"
-                    @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 'v')"
-                  />
-                </template>
-                <TextInput
-                  autocomplete="off"
-                  name="alpha"
-                  placeholder="100"
-                  type="text"
+                <ColorField
+                  v-if="currentColorFormat === 'hex'"
+                  :value="hex"
+                  name="hex"
+                  placeholder="#FFFFFF"
                   class="color-input"
-                  size="xs"
-                  :value="`${(tinyColorRef.getAlpha() * 100).toFixed()}%`"
+                  @beforeinput="validateHexInput"
+                  @commit="inputChangeHex"
+                />
+                <ColorField
+                  v-for="key in FORMAT_KEYS[currentColorFormat]"
+                  :key="key"
+                  :value="`${getCurrentColorValue(key).toFixed()}${COLOR_FIELDS[key].unit}`"
+                  :name="COLOR_FIELDS[key].name"
+                  class="color-input"
                   @beforeinput="validateInput"
-                  @focusout="inputChangeAlpha"
-                  @keydown.enter.prevent.stop="inputChangeAlpha"
-                  @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 'a')"
-                  @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 'a')"
+                  @commit="text => inputChangeColor(text, key)"
+                  @keydown.up.prevent.stop="(e: KeyboardEvent) => handleColorValueKeyDown(e, key)"
+                  @keydown.down.prevent.stop="(e: KeyboardEvent) => handleColorValueKeyDown(e, key)"
                 />
               </div>
             </div>
