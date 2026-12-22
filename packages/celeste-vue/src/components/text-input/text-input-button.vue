@@ -41,10 +41,6 @@ const delegatedProps = useDelegatedProps(props, 'class');
     border-end-start-radius: 0;
     border-start-start-radius: 0;
 
-    &:has(> :only-child:is(i)) {
-      padding-inline: var(--spacing-10);
-    }
-
     &:is(.celeste-button-intent-neutral, .celeste-button-variant-stroke):not(:disabled) {
       background-color: var(--color-bg-white-0);
 
@@ -55,8 +51,10 @@ const delegatedProps = useDelegatedProps(props, 'class');
   }
 
   &[inline='true'] {
+    flex-shrink: 0;
     width: 20px;
     height: 20px;
+    padding: 0;
     color: var(--celeste-text-input-muted-color) !important;
 
     &:hover {

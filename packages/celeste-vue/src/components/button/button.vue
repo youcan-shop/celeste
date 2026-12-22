@@ -46,32 +46,31 @@ const props = withDefaults(defineProps<ButtonProps>(), {
 
 <style lang="scss" scoped>
 @use 'sass:map';
-@use 'sass:list';
 
 $size-map: (
   'xxs': (
     height: 28px,
     border-radius: var(--radius-8),
-    padding: var(--spacing-4) var(--spacing-6),
-    gap: var(--spacing-4),
+    padding: 0 7px,
+    gap: var(--spacing-10),
   ),
   'xs': (
     height: 32px,
     border-radius: var(--radius-8),
-    padding: var(--spacing-6) var(--spacing-8),
-    gap: var(--spacing-4),
+    padding: 0 9px,
+    gap: var(--spacing-10),
   ),
   'sm': (
     height: 36px,
     border-radius: var(--radius-8),
-    padding: var(--spacing-8) var(--spacing-10),
-    gap: var(--spacing-6),
+    padding: 0 11px,
+    gap: var(--spacing-12),
   ),
   'md': (
     height: 40px,
     border-radius: var(--radius-10),
-    padding: var(--spacing-10) var(--spacing-12),
-    gap: var(--spacing-6),
+    padding: 0 13px,
+    gap: var(--spacing-12),
   ),
 );
 $intent-map: (
@@ -253,17 +252,16 @@ $hover-map: (
     height: 20px;
   }
 
+  :deep(> i:not(.celeste-button-spinner)) {
+    margin-inline: -4px;
+  }
+
   @each $k, $v in $size-map {
     &-size-#{$k} {
       gap: map.get($v, gap);
       height: map.get($v, height);
       padding: map.get($v, padding);
       border-radius: map.get($v, border-radius);
-
-      &:has(> :only-child:is(i):not(.celeste-button-spinner)),
-      &:has(> i:first-child + .celeste-button-spinner:last-child) {
-        padding: list.nth(map.get($v, padding), 1);
-      }
     }
   }
 
