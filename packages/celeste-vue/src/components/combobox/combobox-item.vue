@@ -130,6 +130,13 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
     gap: var(--spacing-4);
   }
 
+  &-label,
+  &-sublabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   &-label {
     color: var(--color-text-strong-950);
     font: var(--paragraph-sm);
@@ -194,6 +201,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
     flex: 1 0 0;
     flex-direction: column;
     justify-content: center;
+    min-width: 0;
     gap: var(--spacing-4);
   }
 
