@@ -70,14 +70,16 @@ $brand-map: (
 
 .celeste-social-button {
   display: flex;
+  box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-10);
+  height: 36px;
+  padding: 0 7px;
   transition-property: --celeste-social-button-bg, background-color, border-color;
   transition-duration: var(--animation-fast);
   transition-timing-function: ease-out;
   border: 1px solid transparent;
-  border-radius: var(--radius-10);
+  border-radius: var(--radius-8);
   font: var(--label-sm);
   text-decoration: none;
   white-space: nowrap;
@@ -86,7 +88,7 @@ $brand-map: (
   gap: var(--spacing-8);
 
   span {
-    padding-inline-end: var(--spacing-6);
+    padding-inline-end: var(--spacing-4);
   }
 
   &:focus-visible {
