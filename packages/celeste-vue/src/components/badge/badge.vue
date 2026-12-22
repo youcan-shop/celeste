@@ -15,7 +15,7 @@ export interface BadgeProps {
 
 const props = withDefaults(defineProps<BadgeProps>(), {
   size: 'md',
-  color: 'faded',
+  state: 'faded',
   variant: 'fill',
   type: 'basic',
 });
