@@ -126,8 +126,11 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
   }
 
   &:has(.celeste-counter-input:hover:not(:focus, :disabled)) {
-    --celeste-counter-input-border-color: transparent;
     --celeste-counter-input-bg-color: var(--color-bg-weak-50);
+
+    &:not([has-error='true']) {
+      --celeste-counter-input-border-color: transparent;
+    }
   }
 }
 </style>
