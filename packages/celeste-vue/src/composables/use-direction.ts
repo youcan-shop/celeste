@@ -25,11 +25,10 @@ export function useDirection(override?: MaybeRefOrGetter<Direction | undefined>)
   observeDocument();
 
   function read(): void {
-    const node = instance?.vnode.el as Node | null | undefined;
-    const element = node instanceof HTMLElement ? node : node?.parentElement;
+    const parent = (instance?.vnode.el as Node | null | undefined)?.parentElement;
 
-    resolved.value = element
-      ? getComputedStyle(element).direction === 'rtl' ? 'rtl' : 'ltr'
+    resolved.value = parent
+      ? getComputedStyle(parent).direction === 'rtl' ? 'rtl' : 'ltr'
       : documentDirection();
   }
 
