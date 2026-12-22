@@ -19,4 +19,10 @@ const props = defineProps<{
 .celeste-modal-footer {
   padding: var(--spacing-16);
 }
+
+:where(.celeste-modal-footer) {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-8);
+}
 </style>
