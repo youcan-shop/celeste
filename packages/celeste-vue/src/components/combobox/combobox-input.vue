@@ -4,7 +4,7 @@ import type { HTMLAttributes } from 'vue';
 import type { TextInputProps } from '../text-input/text-input.vue';
 import clsx from 'clsx';
 import { ComboboxInput, injectComboboxRootContext } from 'reka-ui';
-import { computed, onMounted, useTemplateRef } from 'vue';
+import { computed, onBeforeUnmount, onMounted, useTemplateRef } from 'vue';
 import TextInput from '../text-input/text-input.vue';
 
 const props = defineProps<ComboboxInputProps & {
@@ -34,6 +34,10 @@ const root = injectComboboxRootContext();
 const textInput = useTemplateRef('textInput');
 
 onMounted(() => root.onInputElementChange(textInput.value?.$el.control));
+
+onBeforeUnmount(() => {
+  model.value = '';
+});
 </script>
 
 <template>
