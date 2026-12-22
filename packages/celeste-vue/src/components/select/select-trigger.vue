@@ -35,7 +35,6 @@ const delegatedProps = useDelegatedProps(props, 'class');
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--spacing-10);
   transition: all var(--animation-fast) ease-out;
   border: 1px solid var(--color-stroke-soft-200);
   border-radius: var(--radius-10);
@@ -56,16 +55,20 @@ const delegatedProps = useDelegatedProps(props, 'class');
 
   &[size='xs'] {
     height: 32px;
+    padding-inline: var(--spacing-8) var(--spacing-6);
     border-radius: var(--radius-8);
+    gap: var(--spacing-6);
   }
 
   &[size='sm'] {
     height: 36px;
+    padding-inline: var(--spacing-10) var(--spacing-8);
     border-radius: var(--radius-8);
   }
 
   &[size='md'] {
     height: 40px;
+    padding-inline: var(--spacing-12) var(--spacing-10);
   }
 
   &[variant='compact'] {

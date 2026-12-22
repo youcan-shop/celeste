@@ -29,6 +29,11 @@ const delegatedProps = useDelegatedProps(props, 'class');
   white-space: nowrap;
   gap: var(--spacing-8);
 
+  &:not(:has(*)) {
+    display: block;
+    text-align: start;
+  }
+
   &:deep(i),
   &:deep(~ i) {
     flex-shrink: 0;
