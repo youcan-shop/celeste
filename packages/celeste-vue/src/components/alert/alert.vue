@@ -34,7 +34,7 @@ const ICON_MAP: Record<NonNullable<AlertProps['state']>, string> = {
   <div
     :aria-labelledby="labelledby"
     :aria-describedby="describedby"
-    :role="$slots.primary || $slots.secondary ? 'alert-dialog' : 'alert'"
+    role="alert"
     class="celeste-alert"
     :class="clsx(
       `celeste-alert--${size}`,
