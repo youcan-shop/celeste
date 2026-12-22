@@ -15,6 +15,7 @@ export interface TabMenuListProps extends TabsListProps {
 }
 
 const props = withDefaults(defineProps<TabMenuListProps>(), {
+  loop: true,
   bordered: true,
   scrollable: false,
   fill: false,

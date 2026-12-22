@@ -18,11 +18,13 @@ export interface TabObserver {
 
 export function useTabObserver(activeSelector: string): TabObserver {
   const listRef = shallowRef<MaybeElement>(null);
+  const activeRef = shallowRef<MaybeElement>(null);
   const indicator = ref<TabIndicator>({ left: 0, top: 0, width: 0, height: 0 });
   const ready = ref(false);
 
   function update(): void {
     const active = unrefElement(listRef)?.querySelector<HTMLElement>(activeSelector);
+    activeRef.value = active;
     if (!active) {
       ready.value = false;
       return;
@@ -38,7 +40,7 @@ export function useTabObserver(activeSelector: string): TabObserver {
     ready.value = true;
   }
 
-  useResizeObserver(listRef, update);
+  useResizeObserver([listRef, activeRef], update);
   useMutationObserver(listRef, update, {
     childList: true,
     subtree: true,
