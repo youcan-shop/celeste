@@ -125,6 +125,8 @@ function weekdayLabel(day: string): string {
 </template>
 
 <style scoped lang="scss">
+$repeated-day: '.celeste-range-calendar-day[data-outside-view]:not([data-outside-visible-view])';
+
 .celeste-range-calendar {
   display: flex;
   box-sizing: border-box;
@@ -146,6 +148,17 @@ function weekdayLabel(day: string): string {
 
   &:not(:last-child) {
     border-inline-end: 1px solid var(--color-stroke-soft-200);
+  }
+}
+
+@media (width < 768px) {
+  .celeste-range-calendar-months {
+    flex-direction: column;
+  }
+
+  .celeste-range-calendar-month:not(:last-child) {
+    border-block-end: 1px solid var(--color-stroke-soft-200);
+    border-inline-end: none;
   }
 }
 
@@ -249,6 +262,11 @@ function weekdayLabel(day: string): string {
   background-color: var(--color-primary-alpha-10);
 }
 
+.celeste-range-calendar-cell:has(#{$repeated-day}) {
+  background-color: transparent;
+}
+
+.celeste-range-calendar-cell:has(#{$repeated-day}) + .celeste-range-calendar-cell,
 .celeste-range-calendar-cell:has(.celeste-range-calendar-day[data-selection-start]),
 .celeste-range-calendar-cell:has(.celeste-range-calendar-day[data-highlighted-start]),
 .celeste-range-calendar-week > .celeste-range-calendar-cell:first-child:has(.celeste-range-calendar-day[data-selected]),
@@ -258,6 +276,7 @@ function weekdayLabel(day: string): string {
   border-end-start-radius: var(--radius-8);
 }
 
+.celeste-range-calendar-cell:has(+ .celeste-range-calendar-cell #{$repeated-day}),
 .celeste-range-calendar-cell:has(.celeste-range-calendar-day[data-selection-end]),
 .celeste-range-calendar-cell:has(.celeste-range-calendar-day[data-highlighted-end]),
 .celeste-range-calendar-week > .celeste-range-calendar-cell:last-child:has(.celeste-range-calendar-day[data-selected]),
@@ -363,5 +382,14 @@ function weekdayLabel(day: string): string {
 .celeste-range-calendar-day[data-selection-start][data-marked]::after,
 .celeste-range-calendar-day[data-selection-end][data-marked]::after {
   background-color: var(--color-text-white-0);
+}
+
+#{$repeated-day} {
+  background-color: transparent;
+  color: var(--color-text-disabled-300);
+
+  &::after {
+    background-color: var(--color-primary-base);
+  }
 }
 </style>
