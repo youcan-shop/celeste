@@ -118,7 +118,7 @@ const delegatedProps = useDelegatedProps(props, 'class');
 
       & i,
       & ~ i {
-        color: var(--color-icon-disabled-400);
+        color: var(--color-icon-disabled-300);
       }
 
       .celeste-select-icon > img {
@@ -127,7 +127,7 @@ const delegatedProps = useDelegatedProps(props, 'class');
     }
 
     &:deep(.celeste-select-icon) {
-      color: var(--color-icon-disabled-400);
+      color: var(--color-icon-disabled-300);
     }
   }
 

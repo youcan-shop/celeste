@@ -171,7 +171,7 @@ $icon-size-map: (
       height: 16px;
       transform: translate(-50%, -50%);
       border: 1px solid var(--color-stroke-soft-200);
-      border-radius: var(--radius-2);
+      border-radius: 2px;
       background-color: var(--color-bg-white-0);
       rotate: 45deg;
     }
