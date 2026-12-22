@@ -157,7 +157,8 @@ const formattedRange = computed(() => {
   box-sizing: border-box;
   align-items: stretch;
   max-width: 100%;
-  overflow: hidden;
+  max-height: var(--reka-popover-content-available-height);
+  overflow: hidden auto;
   border: 1px solid var(--color-stroke-soft-200);
   border-radius: var(--radius-20);
   background-color: var(--color-bg-white-0);
@@ -234,5 +235,26 @@ const formattedRange = computed(() => {
 .celeste-range-picker-hint-value {
   color: var(--color-text-strong-950);
   font: var(--label-sm);
+}
+
+@media (width < 880px) {
+  .celeste-range-picker {
+    flex-direction: column;
+  }
+
+  .celeste-range-picker-presets {
+    flex-flow: row wrap;
+    width: auto;
+    padding: var(--spacing-16);
+    border-block-end: 1px solid var(--color-stroke-soft-200);
+    border-inline-end: none;
+    contain: inline-size;
+  }
+}
+
+@media (width < 768px) {
+  .celeste-range-picker {
+    width: 322px;
+  }
 }
 </style>
