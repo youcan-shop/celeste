@@ -43,7 +43,9 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
   scale: 0.98;
 
   &[width='full'] {
-    width: var(--reka-select-trigger-width);
+    width: max-content;
+    min-width: var(--reka-select-trigger-width);
+    max-width: max(var(--reka-select-trigger-width), 320px);
   }
 
   .celeste-select-view-port {
