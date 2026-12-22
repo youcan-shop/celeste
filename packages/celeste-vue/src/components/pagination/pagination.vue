@@ -91,6 +91,7 @@ const forwarded = useForwardPropsEmits(delegated, emits);
 
 .celeste-pagination :deep(.celeste-pagination-element:focus-visible:not(:disabled, [disabled='true'])) {
   outline: none;
+  box-shadow: var(--shadow-buttons-important-focus);
   color: var(--color-text-strong-950);
 }
 
@@ -112,6 +113,10 @@ const forwarded = useForwardPropsEmits(delegated, emits);
   height: 18px;
 }
 
+.celeste-pagination :deep(.celeste-pagination-element:dir(rtl) i) {
+  transform: scaleX(-1);
+}
+
 .celeste-pagination-variant-basic :deep(.celeste-pagination-element) {
   border-radius: var(--radius-8);
 }
@@ -130,27 +135,31 @@ const forwarded = useForwardPropsEmits(delegated, emits);
 .celeste-pagination-variant-group :deep(.celeste-pagination-element) {
   width: 40px;
   border: none;
-  border-left: 1px solid var(--color-stroke-soft-200);
-  border-radius: var(--radius-0);
+  border-inline-start: 1px solid var(--color-stroke-soft-200);
+  border-radius: 0;
+}
+
+.celeste-pagination-variant-group :deep(.celeste-pagination-element:focus-visible:not(:disabled, [disabled='true'])) {
+  box-shadow: inset 0 0 0 1px var(--color-stroke-strong-950);
 }
 
 .celeste-pagination-variant-group
   :deep(.celeste-pagination-element:not(.celeste-pagination-item, .celeste-pagination-ellipsis)) {
-  border-left-color: var(--color-stroke-soft-200);
+  border-inline-start-color: var(--color-stroke-soft-200);
 }
 
 .celeste-pagination-variant-group :deep(.celeste-pagination-element:first-child) {
-  border-left: none;
+  border-inline-start: none;
 }
 
 .celeste-pagination-variant-group
   :deep(.celeste-pagination-element:hover:not(:disabled, [disabled='true'], .celeste-pagination-item-active)) {
-  border-left-color: var(--color-stroke-soft-200);
+  border-inline-start-color: var(--color-stroke-soft-200);
 }
 
 .celeste-pagination-variant-group :deep(.celeste-pagination-item-active),
 .celeste-pagination-variant-group
   :deep(.celeste-pagination-element:hover:not(:disabled, [disabled='true'], .celeste-pagination-item-active) + *) {
-  border-left-color: var(--color-stroke-soft-200);
+  border-inline-start-color: var(--color-stroke-soft-200);
 }
 </style>
