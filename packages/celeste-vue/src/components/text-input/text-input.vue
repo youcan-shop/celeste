@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { InputHTMLAttributes } from 'vue';
+import type { InputHTMLAttributes, StyleValue } from 'vue';
 import clsx from 'clsx';
 import { Primitive } from 'reka-ui';
 import { computed } from 'vue';
@@ -7,11 +7,18 @@ import { uid } from '@/utils/crypto';
 import TextInputButton from './text-input-button.vue';
 
 export interface TextInputProps extends /* @vue-ignore */ InputHTMLAttributes {
+  id?: string;
+  class?: InputHTMLAttributes['class'];
+  style?: StyleValue;
   type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'date';
   size?: 'xs' | 'sm' | 'md';
   hasError?: boolean;
   autocomplete?: string;
 }
+
+defineOptions({
+  inheritAttrs: false,
+});
 
 const props = withDefaults(defineProps<TextInputProps>(), {
   type: 'text',
@@ -39,6 +46,7 @@ function clearInput() {
     role="presentation"
     :has-error="hasError"
     :class="clsx('celeste-text-input-wrapper', props.class)"
+    :style="style"
   >
     <Primitive as-child class="celeste-text-input-icon celeste-text-input-leading-icon">
       <slot name="leadingIcon" />
