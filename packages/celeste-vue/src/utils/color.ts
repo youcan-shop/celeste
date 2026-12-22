@@ -69,21 +69,6 @@ export function getColorConstraints(key: ColorKey): { min: number; max: number }
   };
 }
 
-export function bumpColorValue(value: number, direction: Omit<ArrowDirection, 'left' | 'right'> | null): number {
-  let multiplier = 0;
-
-  switch (direction) {
-    case 'down':
-      multiplier = -1;
-      break;
-    case 'up':
-      multiplier = 1;
-      break;
-  }
-
-  return value + multiplier;
-}
-
 // DOM
 export function getPageXYFromEvent(e: MouseEvent | TouchEvent): Coordinates {
   const coordinates: Coordinates = { x: 0, y: 0 };

@@ -5,7 +5,7 @@ import { useForwardPropsEmits } from 'reka-ui';
 import tinycolor from 'tinycolor2';
 import { computed, ref, watch } from 'vue';
 import { useDelegatedProps } from '@/composables/use-delegated-props';
-import { bumpColorValue, clamp, COLOR_NUMBER_VALIDATION_PATTERN, getColorConstraints, HEX_VALIDATION_PATTERN, resolveArrowDirection, truncColorValue } from '@/utils/color';
+import { COLOR_NUMBER_VALIDATION_PATTERN, getColorConstraints, HEX_VALIDATION_PATTERN, truncColorValue } from '@/utils/color';
 import { Button } from '../button';
 import { Popover, PopoverContent, PopoverTrigger } from '../popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../select';
@@ -13,7 +13,7 @@ import { TextInput } from '../text-input';
 import { ColorArea, HueSlider } from './';
 import AlphaSlider from './alpha-slider.vue';
 import ColorSwatch from './color-swatch.vue';
-import { defineColorModel } from './composable/use-color-model';
+import { defineColorModel, transformToOriginalInputFormat } from './composable/use-color-model';
 
 export type ColorFormat = 'hex' | 'rgb' | 'hsl' | 'hsb';
 
@@ -240,40 +240,32 @@ function inputChangeAlpha(event: Event) {
   tinyColorRef.value = tinyColorRef.value.clone().setAlpha(Math.max(0, Math.min(1, alphaValue)));
 }
 
-function handleColorValueKeyDown(event: KeyboardEvent, key: ColorKey) {
-  const direction = resolveArrowDirection(event);
-  const currentValue = getCurrentColorValue(key);
-  const { min, max } = getColorConstraints(key);
-  const newValue = clamp(bumpColorValue(currentValue, direction), min, max);
+function withColorValue(key: ColorKey, value: number) {
+  if (key === 'a') {
+    return tinyColorRef.value.clone().setAlpha(value / 100);
+  }
 
   if (key === 'r' || key === 'g' || key === 'b') {
-    const newColor = tinycolor({ ...rgb.value, [key]: newValue });
-    emit('update:modelValue', newColor.toString());
+    return tinycolor({ ...rgb.value, [key]: value });
   }
-  else if (key === 'h') {
-    if (currentColorFormat.value === 'hsl') {
-      const newColor = tinycolor({ ...tinyColorRef.value.toHsl(), h: newValue });
-      emit('update:modelValue', newColor.toString());
+
+  return tinycolor({
+    ...(currentColorFormat.value === 'hsl' ? tinyColorRef.value.toHsl() : tinyColorRef.value.toHsv()),
+    [key]: key === 'h' ? value : value / 100,
+  });
+}
+
+function handleColorValueKeyDown(event: KeyboardEvent, key: ColorKey) {
+  const step = event.key === 'ArrowUp' ? 1 : -1;
+  const { min, max } = getColorConstraints(key);
+
+  for (let value = Math.round(getCurrentColorValue(key)) + step; value >= min && value <= max; value += step) {
+    const color = transformToOriginalInputFormat(withColorValue(key, value), tinyColorRef.value.getFormat());
+
+    if (!tinycolor.equals(color, tinyColorRef.value)) {
+      tinyColorRef.value = color;
+      return;
     }
-    else {
-      const newColor = tinycolor({ ...tinyColorRef.value.toHsv(), h: newValue });
-      emit('update:modelValue', newColor.toString());
-    }
-  }
-  else if (key === 's' || key === 'l' || key === 'v') {
-    if (currentColorFormat.value === 'hsl') {
-      const newColor = tinycolor({ ...tinyColorRef.value.toHsl(), [key]: newValue / 100 });
-      emit('update:modelValue', newColor.toString());
-    }
-    else {
-      const currentHsv = tinyColorRef.value.toHsv();
-      const newColor = tinycolor({ ...currentHsv, [key]: newValue / 100 });
-      emit('update:modelValue', newColor.toString());
-    }
-  }
-  else if (key === 'a') {
-    const newColor = tinyColorRef.value.setAlpha(newValue / 100);
-    emit('update:modelValue', newColor.toString());
   }
 }
 </script>
