@@ -72,6 +72,10 @@ div:deep(.celeste-dropdown-items-viewport) {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-2);
+
+  &:has(.celeste-dropdown-inner-input:not(.sr-only)) {
+    scroll-padding-top: var(--spacing-40);
+  }
 }
 
 @keyframes slide-up-and-fade {
