@@ -268,7 +268,7 @@ const forwarded = useForwardProps(delegatedProps);
       'height': 32px,
     ),
     'sm': (
-      'padding': var(--spacing-8),
+      'padding': var(--spacing-8) var(--spacing-10),
       'border-radius': var(--radius-8),
       'height': 36px,
     ),

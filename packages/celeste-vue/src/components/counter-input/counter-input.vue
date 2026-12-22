@@ -13,7 +13,7 @@ const props = withDefaults(
     hasError?: boolean;
   }>(),
   {
-    size: 'md',
+    size: 'sm',
     defaultValue: 0,
     hasError: false,
   },
@@ -49,6 +49,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
   --celeste-counter-input-border-color: var(--color-stroke-soft-200);
 
   display: flex;
+  box-sizing: border-box;
   align-items: center;
   width: 100%;
   height: var(--celeste-counter-input-height);
@@ -66,21 +67,21 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
   &[size='xs'] {
     --celeste-counter-input-gap: var(--spacing-4);
-    --celeste-counter-input-height: 30px;
+    --celeste-counter-input-height: 32px;
     --celeste-counter-input-radius: var(--radius-8);
     --celeste-counter-input-padding: calc(var(--spacing-8) - var(--spacing-2));
   }
 
   &[size='sm'] {
     --celeste-counter-input-gap: var(--spacing-6);
-    --celeste-counter-input-height: 34px;
+    --celeste-counter-input-height: 36px;
     --celeste-counter-input-radius: var(--radius-8);
     --celeste-counter-input-padding: var(--spacing-8);
   }
 
   &[size='md'] {
     --celeste-counter-input-gap: var(--spacing-8);
-    --celeste-counter-input-height: 38px;
+    --celeste-counter-input-height: 40px;
     --celeste-counter-input-radius: var(--radius-10);
     --celeste-counter-input-padding: var(--spacing-8);
   }

@@ -12,7 +12,7 @@ const props = withDefaults(defineProps<SelectTriggerProps & {
   hasError?: boolean;
 }>(), {
   variant: 'default',
-  size: 'md',
+  size: 'sm',
 });
 
 const delegatedProps = useDelegatedProps(props, 'class');
@@ -56,10 +56,12 @@ const delegatedProps = useDelegatedProps(props, 'class');
 
   &[size='xs'] {
     height: 32px;
+    border-radius: var(--radius-8);
   }
 
   &[size='sm'] {
     height: 36px;
+    border-radius: var(--radius-8);
   }
 
   &[size='md'] {

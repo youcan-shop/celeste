@@ -22,7 +22,7 @@ defineOptions({
 
 const props = withDefaults(defineProps<TextInputProps>(), {
   type: 'text',
-  size: 'md',
+  size: 'sm',
   hasError: false,
 });
 

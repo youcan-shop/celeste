@@ -37,7 +37,7 @@ defineOptions({
 
 const props = withDefaults(defineProps<ComboboxPropsType>(), {
   placeholder: 'Select',
-  size: 'md',
+  size: 'sm',
 });
 const emits = defineEmits<ComboboxRootEmits>();
 const searchTerm = defineModel<string>('searchTerm');
