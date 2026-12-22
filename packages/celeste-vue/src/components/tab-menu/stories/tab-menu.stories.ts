@@ -150,18 +150,27 @@ export const Vertical: Story = {
                 <i class="i-celeste-settings-line" />
               </template>
               General
+              <template #postfix>
+                <i class="i-celeste-arrow-right-s-line" />
+              </template>
             </TabMenuItem>
             <TabMenuItem value="security">
               <template #prefix>
                 <i class="i-celeste-shield-line" />
               </template>
               Security
+              <template #postfix>
+                <i class="i-celeste-arrow-right-s-line" />
+              </template>
             </TabMenuItem>
             <TabMenuItem value="notifications">
               <template #prefix>
                 <i class="i-celeste-notification-line" />
               </template>
               Notifications
+              <template #postfix>
+                <i class="i-celeste-arrow-right-s-line" />
+              </template>
             </TabMenuItem>
           </TabMenuList>
           

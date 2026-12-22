@@ -78,6 +78,23 @@ const forwardedProps = useForwardProps(delegatedProps);
         transform var(--animation-fast) var(--animation-function),
         opacity var(--animation-fast) var(--animation-function);
       opacity: 0;
+
+      &:has(> i) {
+        padding: 1px;
+        border-radius: var(--radius-full);
+        background-color: var(--color-bg-white-0);
+        box-shadow: var(--shadow-regular-xs);
+      }
+
+      &:deep(> i) {
+        width: 18px;
+        height: 18px;
+        color: var(--color-text-sub-600);
+      }
+
+      &:dir(rtl):deep(> i) {
+        transform: scaleX(-1);
+      }
     }
 
     &[data-state='active'] .celeste-tab-menu-item-postfix {
