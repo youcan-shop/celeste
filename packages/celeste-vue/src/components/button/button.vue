@@ -14,7 +14,7 @@ export interface ButtonProps extends PrimitiveProps {
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
-  size: 'md',
+  size: 'sm',
   variant: 'fill',
   intent: 'primary',
   as: 'button',

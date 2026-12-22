@@ -93,13 +93,16 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
 .celeste-dropdown-item {
   display: flex;
   position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
   align-items: center;
-  padding: var(--spacing-8);
-  padding-inline-end: var(--spacing-36);
+  min-height: 32px;
+  padding: var(--spacing-6);
+  padding-inline-end: var(--spacing-28);
   transition-property: background-color;
   transition-duration: var(--animation-fast);
   transition-timing-function: ease-out;
-  border-radius: var(--radius-8);
+  border-radius: var(--radius-6);
   background: var(--color-bg-white-0);
   cursor: pointer;
   gap: var(--spacing-8);
@@ -165,10 +168,10 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
   &-indicator {
     position: absolute;
     top: 50%;
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     transform: translateY(-50%);
-    inset-inline-end: var(--spacing-8);
+    inset-inline-end: var(--spacing-6);
   }
 
   &-disabled {

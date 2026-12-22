@@ -37,7 +37,7 @@ defineOptions({
 
 const props = withDefaults(defineProps<ComboboxPropsType>(), {
   placeholder: 'Select',
-  size: 'md',
+  size: 'sm',
 });
 const emits = defineEmits<ComboboxRootEmits>();
 const searchTerm = defineModel<string>('searchTerm');
@@ -222,11 +222,11 @@ function itemProps(option: ComboboxItemPropsType) {
         v-slot="{ option }"
         class="celeste-dropdown-virtualizer"
         :options="filteredOptions"
-        :estimate-size="40"
+        :estimate-size="34"
         :text-content="(option: ComboboxItemPropsType) => option.label"
       >
         <ComboboxItem v-bind="itemProps(option)" class="celeste-dropdown-item-virtual">
-          <template #prefix>
+          <template v-if="option.icon || option.image" #prefix>
             <i v-if="option.icon" :class="option.icon" />
             <img
               v-if="option.image"
@@ -244,7 +244,7 @@ function itemProps(option: ComboboxItemPropsType) {
           :key="option.label"
           v-bind="itemProps(option)"
         >
-          <template #prefix>
+          <template v-if="option.icon || option.image" #prefix>
             <i v-if="option.icon" :class="option.icon" />
             <img
               v-if="option.image"
@@ -335,7 +335,7 @@ function itemProps(option: ComboboxItemPropsType) {
   z-index: 50;
   top: 0;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: var(--spacing-2);
   background-color: var(--color-bg-white-0);
 
   &.sr-only {

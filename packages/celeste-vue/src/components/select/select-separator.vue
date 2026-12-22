@@ -20,7 +20,7 @@ const delegatedProps = useDelegatedProps(props, 'class');
 .celeste-select-separator {
   width: 100%;
   height: 1px;
-  margin-block: calc(var(--spacing-6) * 0.5);
+  margin-block: var(--spacing-2);
   background-color: var(--color-stroke-soft-200);
 }
 </style>

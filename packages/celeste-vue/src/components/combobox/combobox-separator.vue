@@ -27,6 +27,7 @@ const delegatedProps = computed(() => {
  .celeste-dropdown-separator {
   width: 100%;
   height: 1px;
+  margin-block: var(--spacing-2);
   background-color: var(--color-stroke-soft-200);
 }
 </style>

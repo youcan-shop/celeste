@@ -13,7 +13,7 @@ export interface FancyButtonProps extends PrimitiveProps {
 }
 
 const props = withDefaults(defineProps<FancyButtonProps>(), {
-  size: 'md',
+  size: 'sm',
   intent: 'primary',
   as: 'button',
 });

@@ -24,7 +24,7 @@ const comboboxInputProps = computed(() => {
 const textInputProps = computed((): TextInputProps => {
   return {
     type: 'search',
-    size: 'sm',
+    size: 'xs',
     placeholder: props.placeholder ?? 'Search',
     ...props.textInputProps,
   };
@@ -60,10 +60,12 @@ const textInputProps = computed((): TextInputProps => {
 
   &:deep(.celeste-text-input-wrapper) {
     width: 100%;
+    padding-inline: var(--spacing-6);
     border: none;
-    border-radius: var(--radius-8) var(--radius-8) 0 0;
+    border-radius: var(--radius-6);
     outline: none;
     box-shadow: none;
+    gap: var(--spacing-8);
   }
 }
 </style>

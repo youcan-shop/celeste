@@ -20,7 +20,7 @@ const delegatedProps = useDelegatedProps(props, 'class');
 
 <style scoped lang="scss">
 .celeste-select-label {
-  padding: var(--spacing-4) var(--spacing-8);
+  padding: var(--spacing-4) var(--spacing-6);
   color: var(--color-text-soft-400);
   font: var(--subheading-xs);
   text-transform: uppercase;

@@ -23,8 +23,10 @@ const delegatedProps = computed(() => {
 <style lang="scss" scoped>
 .celeste-dropdown-empty-list {
   display: flex;
+  box-sizing: border-box;
   align-items: center;
-  padding: var(--spacing-8);
+  min-height: 32px;
+  padding: var(--spacing-6);
   color: var(--color-text-sub-600);
   font: var(--paragraph-sm);
 }

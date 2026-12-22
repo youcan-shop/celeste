@@ -8,7 +8,7 @@ import { computed } from 'vue';
 const props = withDefaults(defineProps<ComboboxContentProps & { class?: HTMLAttributes['class'] }>(), {
   position: 'popper',
   align: 'start',
-  sideOffset: 4,
+  sideOffset: 8,
 });
 const emits = defineEmits<ComboboxContentEmits>();
 
@@ -48,17 +48,16 @@ div:deep(.celeste-dropdown-content) {
   min-width: var(--dropdown-min-width);
   max-width: max(var(--reka-popper-anchor-width), 320px);
   max-height: var(--dropdown-height);
-  margin-top: var(--spacing-10);
-  padding: var(--spacing-8);
+  padding: var(--spacing-4);
   overflow: visible;
   transform-origin: var(--reka-combobox-content-transform-origin);
   animation-duration: var(--animation-fast);
   animation-timing-function: ease-out;
   border: 1px solid var(--color-stroke-soft-200);
-  border-radius: var(--radius-16);
+  border-radius: var(--radius-10);
   background-color: var(--color-bg-white-0);
   box-shadow: var(--shadow-regular-md);
-  gap: var(--spacing-4);
+  gap: var(--spacing-2);
 
   &[data-state='open'] {
     animation-name: slide-up-and-fade;
@@ -72,7 +71,7 @@ div:deep(.celeste-dropdown-content) {
 div:deep(.celeste-dropdown-items-viewport) {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: var(--spacing-2);
 }
 
 @keyframes slide-up-and-fade {
