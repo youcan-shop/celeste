@@ -56,7 +56,6 @@ export const Default: Story = {
 
           <template v-for="(item, index) in items" :key="index">
             <PaginationItem
-              disabled
               as="a"
               v-if="item.type === 'page'"
               :value="item.value"
