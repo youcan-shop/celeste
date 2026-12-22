@@ -3,8 +3,8 @@ import type { ComboboxInputProps } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 import type { TextInputProps } from '../text-input/text-input.vue';
 import clsx from 'clsx';
-import { ComboboxInput } from 'reka-ui';
-import { computed } from 'vue';
+import { ComboboxInput, injectComboboxRootContext } from 'reka-ui';
+import { computed, onMounted, useTemplateRef } from 'vue';
 import TextInput from '../text-input/text-input.vue';
 
 const props = defineProps<ComboboxInputProps & {
@@ -29,6 +29,11 @@ const textInputProps = computed((): TextInputProps => {
     ...props.textInputProps,
   };
 });
+
+const root = injectComboboxRootContext();
+const textInput = useTemplateRef('textInput');
+
+onMounted(() => root.onInputElementChange(textInput.value?.$el.control));
 </script>
 
 <template>
@@ -36,9 +41,10 @@ const textInputProps = computed((): TextInputProps => {
     v-bind="comboboxInputProps"
     :class="clsx('celeste-dropdown-input', props.class)"
     :readonly="!props.searchable"
-    as="div"
+    as-child
   >
     <TextInput
+      ref="textInput"
       v-bind="textInputProps"
       v-model="model"
       :readonly="!props.searchable"
@@ -52,20 +58,13 @@ const textInputProps = computed((): TextInputProps => {
 </template>
 
 <style lang="scss" scoped>
-.celeste-dropdown-input {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-4);
-  background-color: var(--color-bg-white-0);
-
-  &:deep(.celeste-text-input-wrapper) {
-    width: 100%;
-    padding-inline: var(--spacing-6);
-    border: none;
-    border-radius: var(--radius-6);
-    outline: none;
-    box-shadow: none;
-    gap: var(--spacing-8);
-  }
+.celeste-dropdown-input.celeste-text-input-wrapper {
+  width: 100%;
+  padding-inline: var(--spacing-6);
+  border: none;
+  border-radius: var(--radius-6);
+  outline: none;
+  box-shadow: none;
+  gap: var(--spacing-8);
 }
 </style>

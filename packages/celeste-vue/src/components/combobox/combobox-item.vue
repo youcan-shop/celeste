@@ -42,7 +42,6 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
     as-child
   >
     <div
-      tabindex="0"
       :aria-disabled="disabled"
       :class="clsx(
         props.class,

@@ -28,7 +28,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
       :class="clsx('celeste-dropdown-content', props.class)"
     >
       <slot name="header" />
-      <ComboboxViewport class="celeste-dropdown-items-viewport">
+      <ComboboxViewport class="celeste-dropdown-items-viewport" tabindex="-1">
         <slot />
       </ComboboxViewport>
     </ComboboxContent>
