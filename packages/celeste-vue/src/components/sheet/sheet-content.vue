@@ -71,9 +71,16 @@ const forwarded = useForwardPropsEmits(delegated, emits);
 .celeste-sheet-content {
   position: fixed;
   z-index: 50;
+  box-sizing: border-box;
+  max-height: 100%;
+  overflow-y: auto;
   background-color: var(--color-bg-white-0);
-  box-shadow: var(--shadow-regular-lg);
+  box-shadow: var(--shadow-regular-md);
   gap: var(--spacing-16);
+}
+
+:where(.celeste-sheet-side-left, .celeste-sheet-side-right) {
+  width: 100%;
 }
 
 .celeste-sheet-side-top {
