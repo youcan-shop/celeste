@@ -143,6 +143,7 @@ function handleDismiss() {
 
   &[variant='light'] {
     border-color: var(--color-stroke-soft-200);
+    color: var(--color-text-strong-950);
 
     .celeste-tooltip-content-icon {
       color: var(--color-icon-sub-600);
@@ -163,6 +164,7 @@ function handleDismiss() {
 
   &[variant='dark'] {
     background-color: var(--color-bg-strong-950);
+    color: var(--color-text-white-0);
 
     .celeste-tooltip-content-icon {
       color: var(--color-icon-soft-400);
