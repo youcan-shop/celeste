@@ -35,10 +35,13 @@ const forwardedProps = useForwardProps(delegatedProps);
 <style lang="scss" scoped>
 .celeste-dropdown-menu-item {
   display: flex;
+  box-sizing: border-box;
+  flex-shrink: 0;
   align-items: center;
-  padding: var(--spacing-8);
+  min-height: 32px;
+  padding: var(--spacing-6) var(--spacing-8);
   transition: background-color var(--animation-fast) ease-out;
-  border-radius: var(--radius-8);
+  border-radius: var(--radius-6);
   background: var(--color-bg-white-0);
   color: var(--color-text-strong-950);
   font: var(--paragraph-sm);
