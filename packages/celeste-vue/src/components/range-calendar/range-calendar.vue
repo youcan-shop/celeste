@@ -332,11 +332,11 @@ function weekdayLabel(day: string): string {
   &[data-selection-start],
   &[data-selection-end] {
     background-color: var(--color-primary-base);
-    color: var(--color-text-white-0);
+    color: var(--color-static-white);
 
     &:hover {
       background-color: var(--color-primary-base);
-      color: var(--color-text-white-0);
+      color: var(--color-static-white);
     }
   }
 }
@@ -362,6 +362,6 @@ function weekdayLabel(day: string): string {
 .celeste-range-calendar-day[data-selection-end][data-today]::after,
 .celeste-range-calendar-day[data-selection-start][data-marked]::after,
 .celeste-range-calendar-day[data-selection-end][data-marked]::after {
-  background-color: var(--color-text-white-0);
+  background-color: var(--color-static-white);
 }
 </style>
