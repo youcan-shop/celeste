@@ -18,9 +18,9 @@ const delegated = reactiveOmit(props, 'class', 'isActive', 'disabled');
 
 <template>
   <PaginationListItem
-    v-bind="delegated"
+    v-bind="disabled ? { ...delegated, disabled } : delegated"
     data-slot="pagination-item"
-    :class="clsx('celeste-pagination-element', 'celeste-pagination-item', props.class, { 'celeste-pagination-item-active': props.isActive }, props.disabled && 'celeste-pagination-item-disabled')"
+    :class="clsx('celeste-pagination-element', 'celeste-pagination-item', props.class, { 'celeste-pagination-item-active': props.isActive })"
   >
     <slot />
   </PaginationListItem>

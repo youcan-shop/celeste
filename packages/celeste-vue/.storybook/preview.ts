@@ -133,6 +133,7 @@ const preview: Preview = {
 
           if (document) {
             document.documentElement.dir = direction;
+            document.documentElement.lang = direction === 'rtl' ? 'ar' : 'en';
             document.body.dir = direction;
           }
 
