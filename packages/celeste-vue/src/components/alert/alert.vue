@@ -34,7 +34,7 @@ const ICON_MAP: Record<NonNullable<AlertProps['state']>, string> = {
   <div
     :aria-labelledby="labelledby"
     :aria-describedby="describedby"
-    :role="$slots.primary || $slots.secondary ? 'alert-dialog' : 'alert'"
+    role="alert"
     class="celeste-alert"
     :class="clsx(
       `celeste-alert--${size}`,
@@ -100,21 +100,18 @@ const ICON_MAP: Record<NonNullable<AlertProps['state']>, string> = {
 
 $alert-sizes: (
   'xs': (
-    height: 32px,
-    padding: var(--spacing-8),
+    padding: 7px var(--spacing-8),
     gap: var(--spacing-8),
     border-radius: var(--radius-8),
     font: var(--label-xs),
   ),
   'sm': (
-    height: 36px,
-    padding: var(--spacing-8) var(--spacing-10),
+    padding: 7px var(--spacing-10),
     gap: var(--spacing-8),
     border-radius: var(--radius-8),
     font: var(--label-sm),
   ),
   'lg': (
-    height: fit-content,
     padding: 14px,
     gap: var(--spacing-12),
     border-radius: var(--radius-12),
@@ -132,7 +129,6 @@ $alert-states: ('error' 'feature' 'warning' 'success' 'information');
 @mixin alert-size($size) {
   $size-props: map.get($alert-sizes, $size);
 
-  height: map.get($size-props, height);
   padding: map.get($size-props, padding);
   gap: map.get($size-props, gap);
   border-radius: map.get($size-props, border-radius);
@@ -204,11 +200,14 @@ $alert-states: ('error' 'feature' 'warning' 'success' 'information');
     align-items: center;
     justify-content: space-between;
     min-width: 0;
+    min-height: var(--icon-size);
+    gap: var(--spacing-8);
   }
 
   &-content {
     flex: 1;
     min-width: 0;
+    overflow-wrap: break-word;
   }
 
   &-icon {
@@ -226,6 +225,7 @@ $alert-states: ('error' 'feature' 'warning' 'success' 'information');
   }
 
   &-close {
+    display: flex;
     flex-shrink: 0;
     margin-inline-start: auto;
 
@@ -243,10 +243,7 @@ $alert-states: ('error' 'feature' 'warning' 'success' 'information');
 
   &-title {
     margin: 0;
-    overflow: hidden;
     font: var(--title-font);
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   &-description {
@@ -260,6 +257,11 @@ $alert-states: ('error' 'feature' 'warning' 'success' 'information');
     gap: var(--spacing-8);
   }
 
+  &-action-primary,
+  &-action-secondary {
+    display: flex;
+  }
+
   &-action-divider {
     opacity: 0.48;
     font: var(--paragraph-sm);
@@ -269,17 +271,17 @@ $alert-states: ('error' 'feature' 'warning' 'success' 'information');
   &--xs {
     @include alert-size('xs');
 
-    align-items: center;
-
     --icon-size: 16px;
     --action-font: var(--label-xs);
     --title-font: var(--paragraph-xs);
+
+    & .celeste-alert-actions {
+      margin-block: -2px;
+    }
   }
 
   &--sm {
     @include alert-size('sm');
-
-    align-items: center;
 
     --icon-size: 20px;
     --title-font: var(--paragraph-sm);
