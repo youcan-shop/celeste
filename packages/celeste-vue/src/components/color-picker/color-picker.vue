@@ -5,7 +5,7 @@ import { useForwardPropsEmits } from 'reka-ui';
 import tinycolor from 'tinycolor2';
 import { computed, ref, watch } from 'vue';
 import { useDelegatedProps } from '@/composables/use-delegated-props';
-import { COLOR_NUMBER_VALIDATION_PATTERN, getColorConstraints, HEX_VALIDATION_PATTERN, truncColorValue } from '@/utils/color';
+import { clamp, COLOR_NUMBER_VALIDATION_PATTERN, getColorConstraints, HEX_VALIDATION_PATTERN, truncColorValue } from '@/utils/color';
 import { Button } from '../button';
 import { Popover, PopoverContent, PopoverTrigger } from '../popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../select';
@@ -193,40 +193,15 @@ function inputChangeRGB(event: Event, key: RGBKey) {
   tinyColorRef.value = tinycolor(newRgb);
 }
 
-function inputChangeHSL(event: Event, key: HSLKey) {
-  const HSLInput = (event.target as HTMLInputElement)?.value;
-  let newHSLValue = truncColorValue(HSLInput);
+function inputChangeColor(event: Event, key: HSLKey | HSBKey) {
+  const value = truncColorValue((event.target as HTMLInputElement).value);
 
-  if (key === 's' || key === 'l') {
-    newHSLValue /= 100;
-  }
-
-  if (Number.isNaN(newHSLValue)) {
+  if (Number.isNaN(value)) {
     return;
   }
 
-  const newHSL = { [key]: newHSLValue };
-
-  tinyColorRef.value = {
-    ...tinyColorRef.value.toHsl(),
-    ...newHSL,
-  };
-}
-
-function inputChangeHSB(event: Event, key: HSBKey) {
-  const HSBInput = (event.target as HTMLInputElement)?.value;
-  const HSBValue = truncColorValue(HSBInput);
-
-  if (Number.isNaN(HSBValue)) {
-    return;
-  }
-
-  const newHSB = { [key]: HSBValue };
-
-  tinyColorRef.value = {
-    ...tinyColorRef.value.toHsv(),
-    ...newHSB,
-  };
+  const { min, max } = getColorConstraints(key);
+  tinyColorRef.value = withColorValue(key, clamp(value, min, max));
 }
 
 function inputChangeAlpha(event: Event) {
@@ -390,8 +365,8 @@ function handleColorValueKeyDown(event: KeyboardEvent, key: ColorKey) {
                     class="color-input"
                     size="xs"
                     @beforeinput="validateInput"
-                    @focusout="e => inputChangeHSL(e, 'h')"
-                    @keydown.enter.prevent="e => inputChangeHSL(e, 'h')"
+                    @focusout="e => inputChangeColor(e, 'h')"
+                    @keydown.enter.prevent="e => inputChangeColor(e, 'h')"
                     @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 'h')"
                     @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 'h')"
                   />
@@ -403,8 +378,8 @@ function handleColorValueKeyDown(event: KeyboardEvent, key: ColorKey) {
                     class="color-input"
                     size="xs"
                     @beforeinput="validateInput"
-                    @focusout="e => inputChangeHSL(e, 's')"
-                    @keydown.enter.prevent="e => inputChangeHSL(e, 's')"
+                    @focusout="e => inputChangeColor(e, 's')"
+                    @keydown.enter.prevent="e => inputChangeColor(e, 's')"
                     @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 's')"
                     @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 's')"
                   />
@@ -416,8 +391,8 @@ function handleColorValueKeyDown(event: KeyboardEvent, key: ColorKey) {
                     class="color-input"
                     size="xs"
                     @beforeinput="validateInput"
-                    @focusout="e => inputChangeHSL(e, 'l')"
-                    @keydown.enter.prevent="e => inputChangeHSL(e, 'l')"
+                    @focusout="e => inputChangeColor(e, 'l')"
+                    @keydown.enter.prevent="e => inputChangeColor(e, 'l')"
                     @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 'l')"
                     @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 'l')"
                   />
@@ -431,8 +406,8 @@ function handleColorValueKeyDown(event: KeyboardEvent, key: ColorKey) {
                     class="color-input"
                     size="xs"
                     @beforeinput="validateInput"
-                    @focusout="e => inputChangeHSB(e, 'h')"
-                    @keydown.enter.prevent="e => inputChangeHSB(e, 'h')"
+                    @focusout="e => inputChangeColor(e, 'h')"
+                    @keydown.enter.prevent="e => inputChangeColor(e, 'h')"
                     @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 'h')"
                     @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 'h')"
                   />
@@ -444,8 +419,8 @@ function handleColorValueKeyDown(event: KeyboardEvent, key: ColorKey) {
                     class="color-input"
                     size="xs"
                     @beforeinput="validateInput"
-                    @focusout="e => inputChangeHSB(e, 's')"
-                    @keydown.enter.prevent="e => inputChangeHSB(e, 's')"
+                    @focusout="e => inputChangeColor(e, 's')"
+                    @keydown.enter.prevent="e => inputChangeColor(e, 's')"
                     @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 's')"
                     @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 's')"
                   />
@@ -457,8 +432,8 @@ function handleColorValueKeyDown(event: KeyboardEvent, key: ColorKey) {
                     class="color-input"
                     size="xs"
                     @beforeinput="validateInput"
-                    @focusout="e => inputChangeHSB(e, 'v')"
-                    @keydown.enter.prevent="e => inputChangeHSB(e, 'v')"
+                    @focusout="e => inputChangeColor(e, 'v')"
+                    @keydown.enter.prevent="e => inputChangeColor(e, 'v')"
                     @keydown.up.prevent.stop="e => handleColorValueKeyDown(e, 'v')"
                     @keydown.down.prevent.stop="e => handleColorValueKeyDown(e, 'v')"
                   />
