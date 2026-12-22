@@ -59,7 +59,6 @@ const props = withDefaults(defineProps<ContentDividerProps>(), {
     flex: 1 0 0;
     width: 100%;
     height: 1px;
-    padding-block: var(--spacing-1);
     background: var(--color-stroke-soft-200);
     gap: var(--spacing-8);
   }
