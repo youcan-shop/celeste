@@ -4,16 +4,17 @@ import type { HTMLAttributes } from 'vue';
 import clsx from 'clsx';
 import {
   DropdownMenuContent,
-
   DropdownMenuPortal,
+  injectDropdownMenuRootContext,
   useForwardPropsEmits,
 } from 'reka-ui';
 import { useDelegatedProps } from '@/composables/use-delegated-props';
+import { returnFocus } from '@/utils/return-focus';
 
 const props = withDefaults(
   defineProps<DropdownMenuContentProps & { class?: HTMLAttributes['class'] }>(),
   {
-    sideOffset: 4,
+    sideOffset: 8,
   },
 );
 const emits = defineEmits<DropdownMenuContentEmits>();
@@ -21,6 +22,8 @@ const emits = defineEmits<DropdownMenuContentEmits>();
 const delegatedProps = useDelegatedProps(props, 'class');
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
+
+const root = injectDropdownMenuRootContext();
 </script>
 
 <template>
@@ -28,7 +31,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
     <DropdownMenuContent
       v-bind="forwarded"
       :class="clsx('celeste-dropdown-menu-content', props.class)"
-      :side-offset="8"
+      @close-auto-focus="returnFocus($event, root.triggerElement.value)"
     >
       <slot />
     </DropdownMenuContent>

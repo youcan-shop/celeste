@@ -3,16 +3,17 @@ import type { PopoverContentEmits, PopoverContentProps as RekaPopoverContentProp
 import type { HTMLAttributes } from 'vue';
 import clsx from 'clsx';
 import {
+  injectPopoverRootContext,
   PopoverArrow,
   PopoverClose,
   PopoverContent,
-
   PopoverPortal,
-
   useForwardPropsEmits,
 } from 'reka-ui';
+import { computed } from 'vue';
 import CompactButton from '@/components/button/compact-button.vue';
 import { useDelegatedProps } from '@/composables/use-delegated-props';
+import { returnFocus } from '@/utils/return-focus';
 
 export interface PopoverContentProps {
   class?: HTMLAttributes['class'];
@@ -45,9 +46,11 @@ const emits = defineEmits<PopoverContentEmits>();
 
 const delegatedProps = useDelegatedProps(props, ['class', 'title']);
 
-const sideOffset = props.showTail ? 0 : props.sideOffset ?? 8;
+const sideOffset = computed(() => props.sideOffset ?? (props.showTail ? 0 : 8));
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
+
+const root = injectPopoverRootContext();
 </script>
 
 <template>
@@ -56,6 +59,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
       v-bind="{ ...forwarded, ...$attrs }"
       :side-offset="sideOffset"
       class="celeste-popover-content-wrapper"
+      @close-auto-focus="returnFocus($event, root.triggerElement.value)"
     >
       <div
         :class="clsx('celeste-popover-content', props.class)"
