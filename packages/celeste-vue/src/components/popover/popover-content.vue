@@ -13,7 +13,7 @@ import {
 import { computed } from 'vue';
 import CompactButton from '@/components/button/compact-button.vue';
 import { useDelegatedProps } from '@/composables/use-delegated-props';
-import { useReturnFocus } from '@/composables/use-return-focus';
+import { returnFocus } from '@/utils/return-focus';
 
 export interface PopoverContentProps {
   class?: HTMLAttributes['class'];
@@ -51,7 +51,6 @@ const sideOffset = computed(() => props.sideOffset ?? (props.showTail ? 0 : 8));
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 const root = injectPopoverRootContext();
-const returnFocus = useReturnFocus(root.open, () => root.triggerElement.value);
 </script>
 
 <template>
@@ -60,7 +59,7 @@ const returnFocus = useReturnFocus(root.open, () => root.triggerElement.value);
       v-bind="{ ...forwarded, ...$attrs }"
       :side-offset="sideOffset"
       class="celeste-popover-content-wrapper"
-      @close-auto-focus="returnFocus"
+      @close-auto-focus="returnFocus($event, root.triggerElement.value)"
     >
       <div
         :class="clsx('celeste-popover-content', props.class)"
