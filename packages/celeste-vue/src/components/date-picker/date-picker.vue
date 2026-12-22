@@ -15,6 +15,7 @@ export interface DatePickerProps extends Omit<CalendarProps, 'modelValue'> {
 
 const props = withDefaults(defineProps<DatePickerProps>(), {
   footer: true,
+  fixedWeeks: true,
   cancelLabel: 'Cancel',
   applyLabel: 'Apply',
 });
@@ -34,7 +35,7 @@ const cardClass = computed(() => clsx('celeste-date-picker', props.class));
 <template>
   <div :class="cardClass">
     <div class="celeste-date-picker-body">
-      <Calendar v-model="modelValue" v-bind="calendarProps" />
+      <Calendar v-bind="calendarProps" v-model="modelValue" />
     </div>
 
     <div v-if="footer" class="celeste-date-picker-footer">

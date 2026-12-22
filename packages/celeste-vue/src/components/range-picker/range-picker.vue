@@ -26,6 +26,7 @@ export interface RangePickerProps extends Omit<RangeCalendarProps, 'modelValue'>
 const props = withDefaults(defineProps<RangePickerProps>(), {
   showPresets: true,
   footer: true,
+  fixedWeeks: true,
   rangeLabel: 'Range:',
   placeholderLabel: 'Select a range',
   cancelLabel: 'Cancel',
@@ -120,7 +121,7 @@ const formattedRange = computed(() => {
 
     <div class="celeste-range-picker-content">
       <div class="celeste-range-picker-calendar">
-        <RangeCalendar v-model="modelValue" v-bind="calendarProps" />
+        <RangeCalendar v-bind="calendarProps" v-model="modelValue" />
       </div>
 
       <div v-if="footer" class="celeste-range-picker-footer">
