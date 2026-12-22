@@ -60,20 +60,20 @@ $size-map: (
   'xs': (
     height: 32px,
     border-radius: var(--radius-8),
-    padding: var(--spacing-6) var(--spacing-8),
-    gap: var(--spacing-4),
+    padding: 0 var(--spacing-10),
+    gap: var(--spacing-12),
   ),
   'sm': (
     height: 36px,
     border-radius: var(--radius-8),
-    padding: var(--spacing-8) var(--spacing-10),
-    gap: var(--spacing-6),
+    padding: 0 var(--spacing-12),
+    gap: var(--spacing-12),
   ),
   'md': (
     height: 40px,
     border-radius: var(--radius-10),
-    padding: var(--spacing-10) var(--spacing-12),
-    gap: var(--spacing-6),
+    padding: 0 var(--spacing-14),
+    gap: var(--spacing-12),
   ),
 );
 $intent-map: (
@@ -116,6 +116,10 @@ $intent-map: (
     flex-shrink: 0;
     width: 20px;
     height: 20px;
+  }
+
+  :deep(> i:not(.celeste-fbutton-spinner)) {
+    margin-inline: -4px;
   }
 
   &:focus-visible {
