@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
-import type { AvatarSize } from './context';
+import type { AvatarProps } from './avatar.vue';
 import clsx from 'clsx';
 import { toRef } from 'vue';
 import { provideAvatarGroupContext } from './context';
 
 export interface AvatarGroupProps {
-  size?: AvatarSize;
+  size?: AvatarProps['size'];
   more?: number;
   compact?: boolean;
   class?: HTMLAttributes['class'];
@@ -92,9 +92,11 @@ $sizes: (
   &-more {
     display: inline-flex;
     position: relative;
+    box-sizing: border-box;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
+    padding-inline: var(--spacing-2);
     border-radius: var(--radius-full);
     background-color: var(--color-bg-soft-200);
     color: var(--color-text-sub-600);
@@ -107,7 +109,7 @@ $sizes: (
       }
 
       .celeste-avatar-group-more {
-        width: #{$size}px;
+        min-width: #{$size}px;
         height: #{$size}px;
         font: list.nth($values, 2);
       }
@@ -127,7 +129,7 @@ $sizes: (
     }
 
     .celeste-avatar-group-more {
-      width: auto;
+      min-width: auto;
       padding-inline: var(--spacing-8);
       background-color: transparent;
       box-shadow: none;
