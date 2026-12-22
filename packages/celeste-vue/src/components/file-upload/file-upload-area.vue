@@ -29,10 +29,14 @@ export interface FileUploadAreaEmit {
   error: [error: FileError];
 }
 
+defineOptions({
+  inheritAttrs: false,
+});
+
 const props = withDefaults(defineProps<FileUploadAreaProps>(), {
   icon: 'i-celeste-upload-cloud-2-line',
   label: 'Choose a file or drag & drop it here.',
-  description: 'JPEG, PNG, PDF, and MP4 formats, up to 50 MB.',
+  description: 'JPEG, PNG, PDF, and MP4 formats, up to 2 MB.',
   triggerLabel: 'Browse Files',
   labelOnDrop: 'Drop file to upload',
   multiple: false,
@@ -52,31 +56,17 @@ const uploadComponent = computed(() => {
 });
 
 function handleUpload(e: Event) {
-  const input = e.target as HTMLInputElement;
-  const newFiles = Array.from(input.files ?? []);
-
-  const filesToProcess = newFiles.slice(0, props.maxFiles);
-  const rejectedFiles = newFiles.slice(props.maxFiles);
-
-  if (rejectedFiles.length > 0) {
-    emit('error', {
-      message: 'Files exceeded upload limit',
-      type: 'count',
-      files: rejectedFiles,
-    });
-  }
-
-  const validFiles = filesToProcess.filter(isValidFile);
-
-  files.value = [...validFiles];
+  addFiles(Array.from((e.target as HTMLInputElement).files ?? []));
 }
 
 function onDrop(droppedFiles: File[] | null) {
-  if (!droppedFiles?.length)
-    return;
+  if (droppedFiles?.length)
+    addFiles(droppedFiles);
+}
 
-  const filesToProcess = droppedFiles.slice(0, props.maxFiles);
-  const rejectedFiles = droppedFiles.slice(props.maxFiles);
+function addFiles(newFiles: File[]) {
+  const limit = props.multiple ? props.maxFiles : 1;
+  const rejectedFiles = newFiles.slice(limit);
 
   if (rejectedFiles.length > 0) {
     emit('error', {
@@ -86,8 +76,18 @@ function onDrop(droppedFiles: File[] | null) {
     });
   }
 
-  const validFiles = filesToProcess.filter(isValidFile);
-  files.value = [...validFiles];
+  files.value = newFiles.slice(0, limit).filter(isValidFile);
+}
+
+function isAccepted(file: File): boolean {
+  const types = (props.accept ?? '').toLowerCase().split(',').map(type => type.trim()).filter(Boolean);
+
+  return !types.length || types.some((type) => {
+    if (type.startsWith('.'))
+      return file.name.toLowerCase().endsWith(type);
+
+    return type.endsWith('/*') ? file.type.startsWith(type.slice(0, -1)) : file.type === type;
+  });
 }
 
 function isValidFile(file: File): boolean {
@@ -103,9 +103,7 @@ function isValidFile(file: File): boolean {
     return false;
   }
 
-  const acceptableTypes = props.accept?.split(',') ?? [];
-
-  if (acceptableTypes.length > 0 && !acceptableTypes.includes(file.type)) {
+  if (!isAccepted(file)) {
     emit('error', {
       message: 'Unsupported type',
       type: 'type',
@@ -130,6 +128,7 @@ function handleTriggerClick(e: Event) {
   <component
     :is="uploadComponent"
     ref="dropZoneRef"
+    v-bind="onTriggerClick ? $attrs : {}"
     :class="clsx(
       'celeste-file-upload-area',
       props.class,
