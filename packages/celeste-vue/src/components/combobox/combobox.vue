@@ -222,7 +222,7 @@ function itemProps(option: ComboboxItemPropsType) {
         v-slot="{ option }"
         class="celeste-dropdown-virtualizer"
         :options="filteredOptions"
-        :estimate-size="40"
+        :estimate-size="34"
         :text-content="(option: ComboboxItemPropsType) => option.label"
       >
         <ComboboxItem v-bind="itemProps(option)" class="celeste-dropdown-item-virtual">

@@ -21,11 +21,14 @@ const delegatedProps = useDelegatedProps(props, 'class');
 <style scoped lang="scss">
 .celeste-select-item {
   display: flex;
+  box-sizing: border-box;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
-  padding: var(--spacing-8);
+  min-height: 32px;
+  padding: var(--spacing-6) var(--spacing-8);
   gap: var(--spacing-4);
-  border-radius: var(--radius-8);
+  border-radius: var(--radius-6);
   outline: 2px solid transparent;
   outline-offset: 2px;
   background-color: var(--color-bg-white-0);

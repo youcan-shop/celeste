@@ -93,13 +93,16 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
 .celeste-dropdown-item {
   display: flex;
   position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
   align-items: center;
-  padding: var(--spacing-8);
+  min-height: 32px;
+  padding: var(--spacing-6) var(--spacing-8);
   padding-inline-end: var(--spacing-36);
   transition-property: background-color;
   transition-duration: var(--animation-fast);
   transition-timing-function: ease-out;
-  border-radius: var(--radius-8);
+  border-radius: var(--radius-6);
   background: var(--color-bg-white-0);
   cursor: pointer;
   gap: var(--spacing-8);
