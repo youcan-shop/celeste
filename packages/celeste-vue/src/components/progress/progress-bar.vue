@@ -29,17 +29,11 @@ const props = withDefaults(
 
 const delegatedProps = useDelegatedProps(props, 'class');
 
-const progress = computed(() => {
+const percent = computed(() => {
   if (props.max === 0)
     return 0;
 
-  const value = Math.min(Math.max(props.modelValue ?? 0, 0), props.max);
-
-  return Math.round((value / props.max) * 100);
-});
-
-const progressIndicator = computed(() => {
-  return 100 - (props.modelValue ?? 0) / props.max * 100;
+  return Math.min(Math.max(props.modelValue ?? 0, 0), props.max) / props.max * 100;
 });
 </script>
 
@@ -56,7 +50,7 @@ const progressIndicator = computed(() => {
         class="celeste-progress-bar-label"
       >
         <slot name="label">
-          {{ progress }}%
+          {{ Math.round(percent) }}%
         </slot>
       </span>
     </div>
@@ -98,7 +92,7 @@ const progressIndicator = computed(() => {
   }
 
   .celeste-progress-bar-indicator {
-    --progress: v-bind('progressIndicator');
+    --progress: v-bind('100 - percent');
 
     width: 100%;
     height: 100%;
@@ -135,7 +129,7 @@ const progressIndicator = computed(() => {
     color: var(--color-text-sub-600);
     font: var(--paragraph-sm);
 
-    &.celeste-progress-bar-title {
+    .celeste-progress-bar-label-title {
       color: var(--color-text-strong-950);
       font: var(--label-sm);
     }
