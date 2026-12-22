@@ -37,17 +37,19 @@ const modelValue = defineModel<string>();
     :aria-disabled="disabled"
     @click="$el.querySelector('textarea')?.focus()"
   >
-    <textarea
-      v-model="modelValue"
-      v-bind="$attrs"
-      :placeholder="placeholder"
-      :maxlength="maxLength"
-      :disabled="disabled"
-      class="celeste-textarea"
-    />
-    <span v-if="showCount && Number(maxLength)" class="celeste-textarea-count">
-      {{ `${modelValue?.length || 0}/${maxLength}` }}
-    </span>
+    <div class="celeste-textarea-body">
+      <textarea
+        v-model="modelValue"
+        v-bind="$attrs"
+        :placeholder="placeholder"
+        :maxlength="maxLength"
+        :disabled="disabled"
+        class="celeste-textarea"
+      />
+      <span v-if="showCount && Number(maxLength)" class="celeste-textarea-count">
+        {{ `${modelValue?.length || 0}/${maxLength}` }}
+      </span>
+    </div>
   </div>
 </template>
 
@@ -61,26 +63,19 @@ const modelValue = defineModel<string>();
 .celeste-textarea-wrapper {
   @include transition-default;
 
-  --spacing: var(--spacing-10);
-
-  display: flex;
-  position: relative;
-  align-items: center;
-  padding: var(--spacing);
+  padding: var(--spacing-10);
   border: 1px solid var(--color-stroke-soft-200);
-  border-radius: var(--radius-10);
+  border-radius: var(--radius-12);
   background: var(--color-bg-white-0);
   box-shadow: var(--shadow-regular-xs);
   color: var(--color-text-strong-950);
   font: var(--paragraph-sm);
   cursor: text;
-  gap: var(--spacing-8);
 
   &:hover:not(:focus-within) {
     border-color: var(--color-bg-weak-50);
     background: var(--color-bg-weak-50);
     box-shadow: none;
-    color: var(--color-text-sub-600);
   }
 
   &:focus-within {
@@ -91,15 +86,20 @@ const modelValue = defineModel<string>();
     }
   }
 
-  .celeste-textarea-count {
-    --resize-handle-offset: 16px;
-
+  .celeste-textarea-body {
     display: flex;
-    position: absolute;
+    flex-direction: column;
+    min-height: 90px;
+    overflow: hidden;
+    gap: var(--spacing-8);
+    resize: vertical;
+  }
+
+  .celeste-textarea-count {
+    align-self: flex-end;
+    margin-inline-end: var(--spacing-16);
     color: var(--color-text-soft-400);
     font: var(--subheading-xxs);
-    inset-block-end: var(--spacing);
-    inset-inline-end: calc(var(--spacing) + var(--resize-handle-offset));
   }
 
   &[aria-disabled='true'] {
@@ -107,6 +107,10 @@ const modelValue = defineModel<string>();
     background: var(--color-bg-weak-50);
     box-shadow: none;
     cursor: not-allowed;
+
+    .celeste-textarea-body {
+      resize: none;
+    }
 
     .celeste-textarea-count {
       color: var(--color-icon-disabled-300);
@@ -132,14 +136,15 @@ const modelValue = defineModel<string>();
   .celeste-textarea {
     @include transition-default;
 
+    flex: 1;
     width: 100%;
+    min-height: 0;
     border: none;
     background: transparent;
     box-shadow: none;
     color: inherit;
-    font-family: inherit;
-    font-size: var(--font-size-2);
-    resize: vertical;
+    font: inherit;
+    resize: none;
 
     &::placeholder {
       @include transition-default;
