@@ -72,9 +72,12 @@ const forwardedProps = useForwardProps(delegatedProps);
   [data-error='true'] & {
     --celeste-digit-input-border-color: var(--color-state-error-base);
 
-    &:focus {
+    &:focus,
+    &:hover:not(:focus, :disabled) {
       --celeste-digit-input-border-color: var(--color-state-error-base);
+    }
 
+    &:focus {
       outline-color: var(--color-state-error-lighter);
     }
   }
