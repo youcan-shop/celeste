@@ -19,14 +19,12 @@ const root = injectDialogRootContext();
 <template>
   <ModalPortal>
     <component :is="root.modal.value ? ModalOverlay : 'div'" :class="root.modal.value ? 'celeste-modal-overlay' : 'celeste-modal-viewport'">
-      <Transition name="fade">
-        <ModalContent
-          v-bind="forwarded"
-          :class="clsx('celeste-modal-content', props.class)"
-        >
-          <slot />
-        </ModalContent>
-      </Transition>
+      <ModalContent
+        v-bind="forwarded"
+        :class="clsx('celeste-modal-content', props.class)"
+      >
+        <slot />
+      </ModalContent>
     </component>
   </ModalPortal>
 </template>
@@ -69,21 +67,19 @@ const root = injectDialogRootContext();
   width: 440px;
   max-width: 100%;
   margin: auto;
+  animation-duration: var(--animation-fast);
+  animation-timing-function: cubic-bezier(0.18, 0.89, 0.43, 1.19);
   border: 1px solid var(--color-stroke-soft-200);
   border-radius: var(--radius-20);
   background: var(--color-bg-white-0);
   box-shadow: var(--shadow-regular-md);
-}
 
-.fade-enter-active,
-.fade-leave-active {
-  transition: all var(--animation-fast) cubic-bezier(0.18, 0.89, 0.43, 1.19);
-}
+  &[data-state='open'] {
+    animation-name: celeste-zoom-in;
+  }
 
-.fade-enter-from,
-.fade-leave-to {
-  visibility: hidden;
-  opacity: 0;
-  scale: 0.95;
+  &[data-state='closed'] {
+    animation-name: celeste-zoom-out;
+  }
 }
 </style>
