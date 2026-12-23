@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { ref } from 'vue';
 import Button from '@/components/button/button.vue';
 import Combobox from '@/components/combobox/combobox.vue';
+import Kbd from '@/components/kbd/kbd.vue';
 import TextInputAffix from '../text-input-affix.vue';
 import TextInputButton from '../text-input-button.vue';
 import TextInput from '../text-input.vue';
@@ -157,7 +158,7 @@ export const WithKbd: Story = {
   },
 
   render: args => ({
-    components: { TextInput, TextInputAffix, TextInputButton },
+    components: { Kbd, TextInput },
     setup() {
       return { args };
     },
@@ -169,9 +170,7 @@ export const WithKbd: Story = {
           </template>
 
           <template #trailingInlineNode>
-            <TextInputAffix asKbd>
-              ⌘1
-            </TextInputAffix>
+            <Kbd>⌘1</Kbd>
           </template>
         </TextInput>
       </div>
