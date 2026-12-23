@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 import clsx from 'clsx';
 import { uid } from '@/utils/crypto';
+import { STATE_ICONS } from '@/utils/state-icons';
 
 export interface AlertProps {
   class?: HTMLAttributes['class'];
@@ -20,14 +21,6 @@ defineEmits(['dismiss']);
 
 const labelledby = uid();
 const describedby = uid();
-
-const ICON_MAP: Record<NonNullable<AlertProps['state']>, string> = {
-  warning: 'i-celeste-alert-fill',
-  feature: 'i-celeste-magic-fill',
-  error: 'i-celeste-error-warning-fill',
-  success: 'i-celeste-checkbox-circle-fill',
-  information: 'i-celeste-information-fill',
-};
 </script>
 
 <template>
@@ -44,7 +37,7 @@ const ICON_MAP: Record<NonNullable<AlertProps['state']>, string> = {
   >
     <i
       class="celeste-alert-icon"
-      :class="[`celeste-alert-icon--${variant}--${state}`, ICON_MAP[props.state]]"
+      :class="[`celeste-alert-icon--${variant}--${state}`, STATE_ICONS[props.state]]"
     />
 
     <div class="celeste-alert-inner" role="presentation">
