@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import type { CommandMenuProps } from '../command-menu.vue';
 import { ref } from 'vue';
 import Button from '../../button/button.vue';
+import Kbd from '../../kbd/kbd.vue';
 import CommandMenuGroup from '../command-menu-group.vue';
 import CommandMenuItem from '../command-menu-item.vue';
 import CommandMenu from '../command-menu.vue';
@@ -17,12 +18,12 @@ export default meta;
 
 type Story = StoryObj<CommandMenuArgs>;
 
-const components = { Button, CommandMenu, CommandMenuGroup, CommandMenuItem };
+const components = { Button, CommandMenu, CommandMenuGroup, CommandMenuItem, Kbd };
 
 const footer = `
   <template #footer>
-    <span><kbd>↑</kbd><kbd>↓</kbd>Move</span>
-    <span><kbd>↵</kbd>Open</span>
+    <span><Kbd>↑</Kbd><Kbd>↓</Kbd>Move</span>
+    <span><Kbd>↵</Kbd>Open</span>
   </template>
 `;
 

@@ -227,19 +227,10 @@ useMutationObserver(list, () => {
     font: var(--paragraph-xs);
     gap: var(--spacing-12);
 
-    :deep(kbd) {
+    :deep(:has(> .celeste-kbd)) {
       display: inline-flex;
-      box-sizing: border-box;
       align-items: center;
-      justify-content: center;
-      min-width: 18px;
-      height: 18px;
-      margin-inline-end: var(--spacing-4);
-      padding-inline: var(--spacing-4);
-      border: 1px solid var(--color-stroke-soft-200);
-      border-radius: var(--radius-4);
-      background-color: var(--color-bg-weak-50);
-      font: inherit;
+      gap: var(--spacing-4);
     }
   }
 }

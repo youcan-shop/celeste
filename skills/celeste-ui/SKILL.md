@@ -5,7 +5,7 @@ description: "Build UI with Celeste, YouCan's design system for Vue 3. Use when 
 
 # Celeste UI
 
-Celeste is YouCan's design system: 168 Vue 3 components, 355 design tokens, and
+Celeste is YouCan's design system: 169 Vue 3 components, 355 design tokens, and
 3,148 icons. This skill covers building product UI **with** Celeste, not
 contributing to the Celeste repo.
 
@@ -145,6 +145,7 @@ Semantic colours re-theme in dark mode; use these before reaching for
 - **Status:** `StatusBadge` for a state — it draws its own icon from `state` and has no `information` state · `Badge` for a category; its `icon` shows only with `type="leading-icon"` or `"trailing-icon"` · `Tag` when removable · `Alert` for a callout, with `banner` for a full-width page notice · `ProgressBar` / `ProgressCircle`
 - **Overlay:** `Modal` (dialog) · `CommandMenu` (search dialog; `CommandMenuGroup`, `CommandMenuItem`; for a server search, pass a promise function to `fetch` and read `results` from the slot) · `Drawer` (side or bottom panel) · `Popover` · `Tooltip` · `DropdownMenu` (pick one: `v-model` on `DropdownMenuGroup` and `value` on each `DropdownMenuItem`; on/off: `v-model` on `DropdownMenuItem`)
 - **Navigation, layout:** `Sidebar` · `TabMenu` · `Pagination` · `Accordion` for a list of titled sections · `Collapsible` for one unstyled section · `ScrollArea` · `ContentDivider`
+- **Keyboard key:** `Kbd`, one per key or one for a whole shortcut
 - **Data:** `Table` · `Avatar` for a person or a company, `AvatarGroup` for several · `BarChart` in a `ChartCard`
 - **Feedback:** `toast()` with `<Sonner />` mounted
 

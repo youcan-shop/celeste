@@ -20,6 +20,7 @@ export * from './drawer';
 export * from './dropdown-menu';
 export * from './file-upload';
 export * from './hint-text';
+export * from './kbd';
 export * from './label';
 export * from './mochi';
 export * from './modal';
