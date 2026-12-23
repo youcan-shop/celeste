@@ -311,6 +311,13 @@ $alert-states: ('error' 'feature' 'warning' 'success' 'information');
     }
   }
 
+  &--banner,
+  &[class*='celeste-alert--fill'] {
+    .celeste-alert-actions :deep(.celeste-link-button:not(.celeste-link-button-disabled)) {
+      color: inherit;
+    }
+  }
+
   &--banner {
     --icon-size: 20px;
     --title-font: var(--label-sm);
@@ -347,10 +354,6 @@ $alert-states: ('error' 'feature' 'warning' 'success' 'information');
       display: inline-flex;
       margin-inline-start: var(--spacing-8);
       vertical-align: bottom;
-
-      :deep(.celeste-link-button:not(.celeste-link-button-disabled)) {
-        color: inherit;
-      }
     }
 
     .celeste-alert-close {
