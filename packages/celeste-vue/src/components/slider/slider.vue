@@ -17,6 +17,7 @@ const dir = useDirection(() => props.dir);
 
 <template>
   <SliderRoot
+    v-slot="{ modelValue: values }"
     v-bind="forwarded"
     :class="clsx('celeste-slider', props.class)"
     :dir="dir"
@@ -26,8 +27,9 @@ const dir = useDirection(() => props.dir);
     </SliderTrack>
 
     <SliderThumb
-      v-for="(_, key) in modelValue"
+      v-for="(_, key) in values"
       :key="key"
+      :aria-label="values?.length === 1 ? $attrs['aria-label'] as string : undefined"
       class="celeste-slider-thumb"
     />
   </SliderRoot>
