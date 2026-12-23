@@ -25,5 +25,6 @@ const delegated = reactiveOmit(props, 'class');
   margin: 0;
   color: var(--color-text-strong-950);
   font: var(--label-lg);
+  overflow-wrap: anywhere;
 }
 </style>

@@ -24,6 +24,13 @@ const props = defineProps<DrawerContentProps>();
 const emits = defineEmits<DrawerContentEmits>();
 
 const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class'), emits);
+
+function limitMouseSwipe(event: PointerEvent) {
+  (event.currentTarget as HTMLElement).toggleAttribute(
+    'data-reka-swipe-ignore',
+    event.pointerType !== 'touch' && !(event.target as HTMLElement).closest('.celeste-drawer-handle'),
+  );
+}
 </script>
 
 <template>
@@ -32,6 +39,7 @@ const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class'), emits);
     <DrawerContent
       :class="clsx('celeste-drawer-content', props.class)"
       v-bind="{ ...forwarded, ...$attrs }"
+      @pointerdown.capture="limitMouseSwipe"
     >
       <DrawerHandle class="celeste-drawer-handle" />
       <slot />
