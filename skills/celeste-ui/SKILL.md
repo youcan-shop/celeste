@@ -5,7 +5,7 @@ description: "Build UI with Celeste, YouCan's design system for Vue 3. Use when 
 
 # Celeste UI
 
-Celeste is YouCan's design system: 172 Vue 3 components, 355 design tokens, and
+Celeste is YouCan's design system: 175 Vue 3 components, 355 design tokens, and
 3,148 icons. This skill covers building product UI **with** Celeste, not
 contributing to the Celeste repo.
 
@@ -143,7 +143,7 @@ Semantic colours re-theme in dark mode; use these before reaching for
 - **Other input:** `ColorPicker` · `Slider` · `FileUploadArea` · `RichEditor`
 - **Form field:** `Label` (text goes in its slot) · `HintText` for help and error text · `hasError` on the input
 - **Status:** `StatusBadge` for a state — it draws its own icon from `state` and has no `information` state · `Badge` for a category; its `icon` shows only with `type="leading-icon"` or `"trailing-icon"` · `Tag` when removable · `Alert` for a callout, with `banner` for a full-width page notice · `ProgressBar` / `ProgressCircle`
-- **Overlay:** `Modal` (dialog) · `Sheet` (side drawer) · `Popover` · `Tooltip` · `DropdownMenu`
+- **Overlay:** `Modal` (dialog) · `CommandMenu` (search dialog; `CommandMenuGroup`, `CommandMenuItem`; for a server search, pass a promise function to `fetch` and read `results` from the slot) · `Sheet` (side drawer) · `Popover` · `Tooltip` · `DropdownMenu`
 - **Navigation, layout:** `Sidebar` · `TabMenu` · `Pagination` · `Accordion` for a list of titled sections · `Collapsible` for one unstyled section · `ScrollArea` · `ContentDivider`
 - **Data:** `Table` · `Avatar` for a person or a company, `AvatarGroup` for several · `BarChart` in a `ChartCard`
 - **Feedback:** `toast()` with `<Sonner />` mounted

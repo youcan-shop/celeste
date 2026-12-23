@@ -10,6 +10,7 @@ export * from './checkbox';
 export * from './collapsible';
 export * from './color-picker';
 export * from './combobox';
+export * from './command-menu';
 export * from './content-divider';
 export * from './counter-input';
 export * from './date-picker';
