@@ -4,6 +4,7 @@ import type { HTMLAttributes } from 'vue';
 import { reactiveOmit } from '@vueuse/core';
 import clsx from 'clsx';
 import { RatingItem, RatingItemIndicator, RatingRoot, useForwardPropsEmits } from 'reka-ui';
+import { computed } from 'vue';
 import { useDirection } from '@/composables/use-direction';
 
 export interface RatingProps extends Pick<RatingRootProps, 'modelValue' | 'defaultValue' | 'clearable' | 'dir' | 'disabled' | 'name' | 'required'> {
@@ -22,6 +23,13 @@ const emits = defineEmits<RatingRootEmits>();
 const forwarded = useForwardPropsEmits(reactiveOmit(props, 'size', 'color', 'readonly', 'class'), emits);
 
 const dir = useDirection(() => props.dir);
+
+const classes = computed(() => clsx(
+  'celeste-rating',
+  `celeste-rating-size-${props.size}`,
+  `celeste-rating-color-${props.color}`,
+  props.class,
+));
 </script>
 
 <template>
@@ -29,7 +37,7 @@ const dir = useDirection(() => props.dir);
     v-if="readonly"
     role="img"
     :aria-label="`${Number((modelValue ?? 0).toFixed(1))}/5`"
-    :class="clsx('celeste-rating', `celeste-rating-size-${size}`, `celeste-rating-color-${color}`, props.class)"
+    :class="classes"
   >
     <i
       v-for="star in 5"
@@ -44,7 +52,7 @@ const dir = useDirection(() => props.dir);
     v-bind="forwarded"
     hoverable
     :dir
-    :class="clsx('celeste-rating', `celeste-rating-size-${size}`, `celeste-rating-color-${color}`, props.class)"
+    :class="classes"
   >
     <RatingItem
       v-for="item in items"
