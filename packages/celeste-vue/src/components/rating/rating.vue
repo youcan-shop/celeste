@@ -8,16 +8,18 @@ import { useDirection } from '@/composables/use-direction';
 
 export interface RatingProps extends Pick<RatingRootProps, 'modelValue' | 'defaultValue' | 'clearable' | 'dir' | 'disabled' | 'name' | 'required'> {
   size?: 'sm' | 'md' | 'lg';
+  color?: 'yellow' | 'primary';
   readonly?: boolean;
   class?: HTMLAttributes['class'];
 }
 
 const props = withDefaults(defineProps<RatingProps>(), {
   size: 'md',
+  color: 'yellow',
 });
 const emits = defineEmits<RatingRootEmits>();
 
-const forwarded = useForwardPropsEmits(reactiveOmit(props, 'size', 'readonly', 'class'), emits);
+const forwarded = useForwardPropsEmits(reactiveOmit(props, 'size', 'color', 'readonly', 'class'), emits);
 
 const dir = useDirection(() => props.dir);
 </script>
@@ -27,12 +29,12 @@ const dir = useDirection(() => props.dir);
     v-if="readonly"
     role="img"
     :aria-label="`${Number((modelValue ?? 0).toFixed(1))}/5`"
-    :class="clsx('celeste-rating', `celeste-rating-size-${size}`, props.class)"
+    :class="clsx('celeste-rating', `celeste-rating-size-${size}`, `celeste-rating-color-${color}`, props.class)"
   >
     <i
       v-for="star in 5"
       :key="star"
-      class="celeste-rating-star i-celeste-star-fill"
+      class="celeste-rating-star i-celeste-star-rounded-fill"
       :style="{ '--celeste-rating-fill': `${((modelValue ?? 0) - star + 1) * 100}%` }"
     />
   </div>
@@ -42,7 +44,7 @@ const dir = useDirection(() => props.dir);
     v-bind="forwarded"
     hoverable
     :dir
-    :class="clsx('celeste-rating', `celeste-rating-size-${size}`, props.class)"
+    :class="clsx('celeste-rating', `celeste-rating-size-${size}`, `celeste-rating-color-${color}`, props.class)"
   >
     <RatingItem
       v-for="item in items"
@@ -55,7 +57,7 @@ const dir = useDirection(() => props.dir);
         :aria-label="`${item}/5`"
         class="celeste-rating-item"
       >
-        <i class="celeste-rating-star i-celeste-star-fill" />
+        <i class="celeste-rating-star i-celeste-star-rounded-fill" />
       </RatingItemIndicator>
     </RatingItem>
   </RatingRoot>
@@ -64,7 +66,14 @@ const dir = useDirection(() => props.dir);
 <style scoped lang="scss">
 .celeste-rating {
   display: inline-flex;
-  color: var(--color-state-away-base);
+
+  &-color-yellow {
+    color: var(--color-state-away-base);
+  }
+
+  &-color-primary {
+    color: var(--color-primary-base);
+  }
 
   &-size-sm {
     --celeste-rating-size: 16px;

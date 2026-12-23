@@ -41,6 +41,13 @@ export const Sizes: Story = {
   }),
 };
 
+export const Primary: Story = {
+  render: () => ({
+    components: { Rating },
+    template: `<Rating :model-value="4.3" color="primary" readonly />`,
+  }),
+};
+
 export const Disabled: Story = {
   render: () => ({
     components: { Rating },
