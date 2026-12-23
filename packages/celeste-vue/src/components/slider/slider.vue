@@ -66,25 +66,31 @@ const dir = useDirection(() => props.dir);
   }
 
   .celeste-slider-thumb {
+    --celeste-slider-edge: var(--color-stroke-sub-300);
+
     display: block;
     box-sizing: border-box;
     width: 16px;
     height: 16px;
-    transition-property: border-color, box-shadow, scale;
+    transition-property: background-color, box-shadow, scale;
     transition-duration: var(--animation-fast);
     transition-timing-function: ease-out;
-    border: 4px solid var(--celeste-slider-color);
+    border: 5px solid var(--color-static-white);
     border-radius: var(--radius-full);
     outline: none;
-    background-color: var(--color-static-white);
+    background-clip: padding-box;
+    background-color: var(--celeste-slider-color);
+    box-shadow:
+      0 0 0 1px var(--celeste-slider-edge),
+      0 1px 2px 1px rgb(14 18 27 / 10%);
 
-    &:focus-visible {
-      box-shadow: var(--shadow-buttons-primary-focus);
+    &:focus {
+      --celeste-slider-edge: var(--celeste-slider-color);
     }
+  }
 
-    &:active {
-      scale: 0.833;
-    }
+  &:active .celeste-slider-thumb:focus {
+    scale: 0.833;
   }
 
   &[data-disabled] {
@@ -93,8 +99,8 @@ const dir = useDirection(() => props.dir);
     cursor: not-allowed;
 
     .celeste-slider-thumb {
-      background-color: var(--color-bg-white-0);
-      scale: none;
+      border-color: var(--color-bg-white-0);
+      box-shadow: 0 0 0 1px var(--celeste-slider-edge);
     }
   }
 }
