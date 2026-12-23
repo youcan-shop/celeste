@@ -1,24 +1,38 @@
 <script setup lang="ts">
-import type { DropdownMenuItemProps } from 'reka-ui';
+import type { AcceptableValue, DropdownMenuItemProps } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 import clsx from 'clsx';
-import { DropdownMenuItem, useForwardProps } from 'reka-ui';
+import { DropdownMenuCheckboxItem, DropdownMenuItem, DropdownMenuRadioItem, useForwardPropsEmits } from 'reka-ui';
+import { computed } from 'vue';
 import { useDelegatedProps } from '@/composables/use-delegated-props';
 
-const props = defineProps<DropdownMenuItemProps & { class?: HTMLAttributes['class'] }>();
+const props = withDefaults(
+  defineProps<DropdownMenuItemProps & {
+    class?: HTMLAttributes['class'];
+    modelValue?: boolean;
+    value?: AcceptableValue;
+  }>(),
+  { modelValue: undefined },
+);
+const emits = defineEmits<{ 'select': [event: Event]; 'update:modelValue': [value: boolean] }>();
 
 const delegatedProps = useDelegatedProps(props, 'class');
 
-const forwardedProps = useForwardProps(delegatedProps);
+const forwarded = useForwardPropsEmits(delegatedProps, emits);
+
+const toggle = computed(() => props.modelValue !== undefined);
+const choice = computed(() => props.value !== undefined);
 </script>
 
 <template>
-  <DropdownMenuItem
-    v-bind="forwardedProps"
+  <component
+    :is="toggle ? DropdownMenuCheckboxItem : choice ? DropdownMenuRadioItem : DropdownMenuItem"
+    v-bind="forwarded"
     :class="clsx(
       'celeste-dropdown-menu-item',
       props.class,
     )"
+    @select="toggle && $event.preventDefault()"
   >
     <div v-if="$slots.prefix" class="celeste-dropdown-menu-item-prefix">
       <slot name="prefix" />
@@ -29,7 +43,8 @@ const forwardedProps = useForwardProps(delegatedProps);
     <div v-if="$slots.suffix" class="celeste-dropdown-menu-item-suffix">
       <slot name="suffix" />
     </div>
-  </DropdownMenuItem>
+    <i v-if="toggle || choice" class="celeste-dropdown-menu-item-check i-celeste-check-line" />
+  </component>
 </template>
 
 <style lang="scss" scoped>
@@ -51,6 +66,16 @@ const forwardedProps = useForwardProps(delegatedProps);
 
   i {
     color: var(--color-icon-sub-600);
+  }
+
+  .celeste-dropdown-menu-item-check {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  &[data-state='unchecked'] .celeste-dropdown-menu-item-check {
+    visibility: hidden;
   }
 
   &:focus-visible,
@@ -83,6 +108,10 @@ const forwardedProps = useForwardProps(delegatedProps);
   &[data-disabled] {
     color: var(--color-text-disabled-300);
     pointer-events: none;
+
+    .celeste-dropdown-menu-item-check {
+      color: var(--color-icon-disabled-300);
+    }
 
     .celeste-dropdown-menu-item-prefix,
     .celeste-dropdown-menu-item-suffix {

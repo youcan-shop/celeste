@@ -143,7 +143,7 @@ Semantic colours re-theme in dark mode; use these before reaching for
 - **Other input:** `ColorPicker` · `Slider` · `FileUploadArea` · `RichEditor`
 - **Form field:** `Label` (text goes in its slot) · `HintText` for help and error text · `hasError` on the input
 - **Status:** `StatusBadge` for a state — it draws its own icon from `state` and has no `information` state · `Badge` for a category; its `icon` shows only with `type="leading-icon"` or `"trailing-icon"` · `Tag` when removable · `Alert` for a callout, with `banner` for a full-width page notice · `ProgressBar` / `ProgressCircle`
-- **Overlay:** `Modal` (dialog) · `CommandMenu` (search dialog; `CommandMenuGroup`, `CommandMenuItem`; for a server search, pass a promise function to `fetch` and read `results` from the slot) · `Sheet` (side drawer) · `Popover` · `Tooltip` · `DropdownMenu`
+- **Overlay:** `Modal` (dialog) · `CommandMenu` (search dialog; `CommandMenuGroup`, `CommandMenuItem`; for a server search, pass a promise function to `fetch` and read `results` from the slot) · `Sheet` (side drawer) · `Popover` · `Tooltip` · `DropdownMenu` (pick one: `v-model` on `DropdownMenuGroup` and `value` on each `DropdownMenuItem`; on/off: `v-model` on `DropdownMenuItem`)
 - **Navigation, layout:** `Sidebar` · `TabMenu` · `Pagination` · `Accordion` for a list of titled sections · `Collapsible` for one unstyled section · `ScrollArea` · `ContentDivider`
 - **Data:** `Table` · `Avatar` for a person or a company, `AvatarGroup` for several · `BarChart` in a `ChartCard`
 - **Feedback:** `toast()` with `<Sonner />` mounted

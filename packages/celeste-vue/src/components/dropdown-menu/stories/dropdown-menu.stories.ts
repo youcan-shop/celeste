@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { ref } from 'vue';
 import Badge from '@/components/badge/badge.vue';
 import { Button } from '@/components/button';
 import DropdownMenuContent from '../dropdown-menu-content.vue';
@@ -195,6 +196,52 @@ export const WithSuffix: Story = {
                 </template>
               </DropdownMenuItem>
             </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    `,
+  }),
+};
+
+export const Choices: Story = {
+  render: args => ({
+    components: {
+      DropdownMenu,
+      DropdownMenuContent,
+      DropdownMenuGroup,
+      DropdownMenuItem,
+      DropdownMenuLabel,
+      DropdownMenuSeparator,
+      DropdownMenuTrigger,
+      Button,
+    },
+    setup: () => ({ args, view: ref('list'), names: ref(true), sizes: ref(false) }),
+    template: `
+      <div style="display: flex; align-items: center; justify-content: center;">
+        <DropdownMenu v-bind="args">
+          <DropdownMenuTrigger>
+            <Button intent="neutral" variant="stroke">View</Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuGroup v-model="view">
+              <DropdownMenuLabel>Layout</DropdownMenuLabel>
+              <DropdownMenuItem value="list">
+                List
+                <template #prefix>
+                  <i class="i-celeste-list-check" />
+                </template>
+              </DropdownMenuItem>
+              <DropdownMenuItem value="grid">
+                Grid
+                <template #prefix>
+                  <i class="i-celeste-layout-grid-line" />
+                </template>
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem v-model="names">Show file names</DropdownMenuItem>
+            <DropdownMenuItem v-model="sizes">Show file sizes</DropdownMenuItem>
+            <DropdownMenuItem :model-value="true" disabled>Show dates</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
