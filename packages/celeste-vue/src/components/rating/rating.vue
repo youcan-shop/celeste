@@ -26,7 +26,7 @@ const dir = useDirection(() => props.dir);
   <div
     v-if="readonly"
     role="img"
-    :aria-label="`${modelValue ?? 0}/5`"
+    :aria-label="`${Number((modelValue ?? 0).toFixed(1))}/5`"
     :class="clsx('celeste-rating', `celeste-rating-size-${size}`, props.class)"
   >
     <i
@@ -93,6 +93,7 @@ const dir = useDirection(() => props.dir);
     }
 
     &:disabled {
+      color: var(--color-text-disabled-300);
       cursor: default;
     }
 
