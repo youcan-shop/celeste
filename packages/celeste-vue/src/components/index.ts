@@ -30,6 +30,7 @@ export * from './progress';
 export * from './radio-group';
 export * from './range-calendar';
 export * from './range-picker';
+export * from './rating';
 export * from './rich-editor';
 export * from './scroll-area';
 export * from './segmented-control';

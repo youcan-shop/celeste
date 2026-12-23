@@ -5,7 +5,7 @@ description: "Build UI with Celeste, YouCan's design system for Vue 3. Use when 
 
 # Celeste UI
 
-Celeste is YouCan's design system: 169 Vue 3 components, 355 design tokens, and
+Celeste is YouCan's design system: 170 Vue 3 components, 355 design tokens, and
 3,148 icons. This skill covers building product UI **with** Celeste, not
 contributing to the Celeste repo.
 
@@ -140,7 +140,7 @@ Semantic colours re-theme in dark mode; use these before reaching for
 - **Text input:** `TextInput` (+ `TextInputAffix` for prefixes/suffixes) · `Textarea` · `CounterInput` · `DigitInput`
 - **Choice:** `Select` · `Combobox` (searchable) · `RadioGroup` / `RadioGroupCard` · `Checkbox` / `CheckboxCard` · `Switch` · `SegmentedControl` (2–5 options)
 - **Date:** `DatePicker` · `RangePicker` · `Calendar` · `RangeCalendar` — values are `@internationalized/date` types
-- **Other input:** `ColorPicker` · `Slider` · `FileUploadArea` · `RichEditor`
+- **Other input:** `ColorPicker` · `Slider` · `FileUploadArea` · `RichEditor` · `Rating` for stars (`readonly` shows an average such as 4.3)
 - **Form field:** `Label` (text goes in its slot) · `HintText` for help and error text · `hasError` on the input
 - **Status:** `StatusBadge` for a state — it draws its own icon from `state` and has no `information` state · `Badge` for a category; its `icon` shows only with `type="leading-icon"` or `"trailing-icon"` · `Tag` when removable · `Alert` for a callout, with `banner` for a full-width page notice · `ProgressBar` / `ProgressCircle`
 - **Overlay:** `Modal` (dialog) · `CommandMenu` (search dialog; `CommandMenuGroup`, `CommandMenuItem`; for a server search, pass a promise function to `fetch` and read `results` from the slot) · `Drawer` (side or bottom panel) · `Popover` · `Tooltip` · `DropdownMenu` (pick one: `v-model` on `DropdownMenuGroup` and `value` on each `DropdownMenuItem`; on/off: `v-model` on `DropdownMenuItem`)
