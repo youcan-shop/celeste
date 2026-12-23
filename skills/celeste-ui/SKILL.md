@@ -6,7 +6,7 @@ description: "Build UI with Celeste, YouCan's design system for Vue 3. Use when 
 # Celeste UI
 
 Celeste is YouCan's design system: 173 Vue 3 components, 355 design tokens, and
-3,149 icons. This skill covers building product UI **with** Celeste, not
+3,321 icons. This skill covers building product UI **with** Celeste, not
 contributing to the Celeste repo.
 
 ## This app

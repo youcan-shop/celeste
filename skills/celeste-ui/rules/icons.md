@@ -1,6 +1,6 @@
 # Icons
 
-Celeste ships 3,149 icons as an Iconify collection with the prefix `celeste`.
+Celeste ships 3,321 icons as an Iconify collection with the prefix `celeste`.
 Find a name with `node scripts/icon.mjs <pattern>`.
 
 ## Icons are classes, not components
