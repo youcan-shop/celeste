@@ -29,7 +29,6 @@ const meta: Meta<DigitInputArgs> = {
     placeholder: {
       control: { type: 'text' },
       description: 'Placeholder character for empty slots',
-      defaultValue: '●',
     },
     mask: {
       control: { type: 'boolean' },

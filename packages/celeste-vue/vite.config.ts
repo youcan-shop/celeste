@@ -1,7 +1,7 @@
+import { globSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import autoprefixer from 'autoprefixer';
-import { glob } from 'glob';
 import nesting from 'postcss-nesting';
 import uno from 'unocss/vite';
 import { defineConfig } from 'vite';
@@ -13,7 +13,7 @@ function createEntries() {
   const entries = new Map<string, string>();
   const excludeExtensions = ['.spec.ts', '.stories.ts'];
 
-  for (const file of glob.sync(['src/**/*.{ts,vue}'])) {
+  for (const file of globSync('src/**/*.{ts,vue}')) {
     const fileName = file.split('/').at(-1)?.split('.')[0];
 
     if (excludeExtensions.some(excludeFile => file.endsWith(excludeFile))) {

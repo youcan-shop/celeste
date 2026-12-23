@@ -2,8 +2,9 @@
 import type { ComboboxInputProps } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 import type { TextInputProps } from '../text-input/text-input.vue';
+import { reactiveOmit } from '@vueuse/core';
 import clsx from 'clsx';
-import { ComboboxInput, injectComboboxRootContext } from 'reka-ui';
+import { ComboboxInput, injectComboboxRootContext, useForwardProps } from 'reka-ui';
 import { computed, onBeforeUnmount, onMounted, useTemplateRef } from 'vue';
 import TextInput from '../text-input/text-input.vue';
 
@@ -16,10 +17,7 @@ const props = defineProps<ComboboxInputProps & {
 
 const model = defineModel<string | undefined>();
 
-const comboboxInputProps = computed(() => {
-  const { class: _class, textInputProps: _textInputProps, placeholder: _placeholder, ...rest } = props;
-  return rest;
-});
+const comboboxInputProps = useForwardProps(reactiveOmit(props, 'class', 'textInputProps', 'placeholder'));
 
 const textInputProps = computed((): TextInputProps => {
   return {
