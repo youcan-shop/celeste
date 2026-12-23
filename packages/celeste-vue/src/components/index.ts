@@ -18,6 +18,7 @@ export * from './dialog';
 export * from './digit-input';
 export * from './drawer';
 export * from './dropdown-menu';
+export * from './file-icon';
 export * from './file-upload';
 export * from './hint-text';
 export * from './kbd';
