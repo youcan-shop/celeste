@@ -40,7 +40,7 @@ const props = defineProps<AccordionItemProps>();
 
 <style scoped lang="scss">
 .celeste-accordion-item {
-  padding-bottom: var(--spacing-14);
+  padding-bottom: var(--spacing-10);
   transition:
     background-color var(--animation-fast) ease-out,
     border-color var(--animation-fast) ease-out;
@@ -68,7 +68,7 @@ const props = defineProps<AccordionItemProps>();
   box-sizing: border-box;
   align-items: center;
   width: 100%;
-  margin-bottom: calc(-1 * var(--spacing-14));
+  margin-bottom: calc(-1 * var(--spacing-10));
   padding: var(--spacing-14);
   border: 0;
   outline: none;
@@ -115,7 +115,7 @@ const props = defineProps<AccordionItemProps>();
 }
 
 .celeste-accordion-body {
-  padding: var(--spacing-6) var(--spacing-14) 0;
+  padding: var(--spacing-4) var(--spacing-14);
   color: var(--color-text-sub-600);
   font: var(--paragraph-sm);
 }
