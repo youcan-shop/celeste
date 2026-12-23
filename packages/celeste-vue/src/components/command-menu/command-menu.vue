@@ -1,39 +1,84 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="T">
 import { useMutationObserver } from '@vueuse/core';
 import { DialogTitle, ListboxContent, ListboxFilter, ListboxRoot, useFilter, useId, VisuallyHidden } from 'reka-ui';
-import { ref, useTemplateRef, watch } from 'vue';
+import { computed, ref, shallowRef, useTemplateRef, watch } from 'vue';
 import { useDirection } from '@/composables/use-direction';
 import ModalContent from '../modal/modal-content.vue';
 import Modal from '../modal/modal.vue';
 import { provideCommandMenuContext } from './context';
 
-export interface CommandMenuProps {
+export interface CommandMenuProps<T> {
   title: string;
   placeholder?: string;
   emptyLabel?: string;
-  ignoreFilter?: boolean;
-  loading?: boolean;
+  errorLabel?: string;
+  fetch?: (search: string, signal: AbortSignal) => Promise<T[]>;
 }
 
-const props = defineProps<CommandMenuProps>();
+const props = defineProps<CommandMenuProps<T>>();
+defineSlots<{ default?: (props: { results: T[] }) => any; footer?: () => any }>();
 const open = defineModel<boolean>('open');
-const search = defineModel<string>('search', { default: '' });
 
 const dir = useDirection();
 const listId = useId(undefined, 'celeste-command-menu');
 const listbox = useTemplateRef('listbox');
 const list = useTemplateRef('list');
+const search = ref('');
 const moved = ref(false);
+const results = shallowRef<T[]>([]);
+const loading = ref(false);
+const failed = ref(false);
+const query = computed(() => open.value ? search.value.trim() : undefined);
+const message = computed(() => failed.value ? props.errorLabel : props.emptyLabel);
 const { contains } = useFilter({ sensitivity: 'base' });
 
 provideCommandMenuContext({
-  matches: label => props.ignoreFilter || contains(label, search.value.trim()),
+  matches: label => !!props.fetch || contains(label, search.value.trim()),
 });
 
+async function load(value: string, signal: AbortSignal) {
+  try {
+    const items = await props.fetch!(value, signal);
+
+    if (!signal.aborted)
+      results.value = items;
+  }
+  catch (error) {
+    if (signal.aborted)
+      return;
+
+    results.value = [];
+    failed.value = true;
+    throw error;
+  }
+  finally {
+    if (!signal.aborted)
+      loading.value = false;
+  }
+}
+
 watch(open, (value) => {
-  if (value)
+  if (value) {
     search.value = '';
-});
+    results.value = [];
+  }
+}, { flush: 'sync' });
+
+watch(query, (value, previous, onCleanup) => {
+  if (!props.fetch || value === undefined)
+    return;
+
+  const controller = new AbortController();
+  const timer = setTimeout(load, previous === undefined ? 0 : 300, value, controller.signal);
+
+  loading.value = true;
+  failed.value = false;
+
+  onCleanup(() => {
+    clearTimeout(timer);
+    controller.abort();
+  });
+}, { immediate: true });
 
 watch(search, () => moved.value = false);
 
@@ -83,15 +128,15 @@ useMutationObserver(list, () => {
           @pointermove="moved = true"
           @mousedown.prevent
         >
-          <slot />
+          <slot :results="results" />
         </ListboxContent>
         <div
-          v-if="emptyLabel"
+          v-if="message"
           role="status"
           class="celeste-command-menu-empty"
           @mousedown.prevent
         >
-          <span :style="{ visibility: loading ? 'hidden' : undefined }">{{ emptyLabel }}</span>
+          <span :style="{ visibility: loading ? 'hidden' : undefined }">{{ message }}</span>
         </div>
         <div
           v-if="$slots.footer"

@@ -1,19 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { watchDebounced } from '@vueuse/core';
-import { ref, watch } from 'vue';
+import type { CommandMenuProps } from '../command-menu.vue';
+import { ref } from 'vue';
 import Button from '../../button/button.vue';
 import CommandMenuGroup from '../command-menu-group.vue';
 import CommandMenuItem from '../command-menu-item.vue';
 import CommandMenu from '../command-menu.vue';
 
-const meta: Meta<typeof CommandMenu> = {
+type CommandMenuArgs = CommandMenuProps<unknown>;
+
+const meta: Meta<CommandMenuArgs> = {
   title: 'Components/CommandMenu',
-  component: CommandMenu,
+  component: CommandMenu as unknown as Meta<CommandMenuArgs>['component'],
 };
 
 export default meta;
 
-type Story = StoryObj<typeof CommandMenu>;
+type Story = StoryObj<CommandMenuArgs>;
 
 const components = { Button, CommandMenu, CommandMenuGroup, CommandMenuItem };
 
@@ -53,32 +55,30 @@ const files = ['layouts', 'sections', 'snippets', 'templates'].flatMap(type =>
   Array.from({ length: 10 }, (_, index) => ({ type, name: `file-${index + 1}.liquid` })),
 );
 
+async function searchFiles(search: string): Promise<typeof files> {
+  await new Promise(resolve => setTimeout(resolve, 400));
+
+  if (search === 'error')
+    throw new Error('Search failed');
+
+  return files.filter(file => file.name.includes(search));
+}
+
 export const ServerSearch: Story = {
-  args: { title: 'Search files', placeholder: 'file.liquid', emptyLabel: 'No files found', ignoreFilter: true },
+  args: { title: 'Search files', placeholder: 'file.liquid', emptyLabel: 'No files found', errorLabel: 'Files could not be loaded', fetch: searchFiles },
   render: args => ({
     components,
-    setup() {
-      const search = ref('');
-      const results = ref(files);
-      const loading = ref(false);
-
-      watch(search, () => loading.value = true);
-
-      watchDebounced(search, (value) => {
-        results.value = files.filter(file => file.name.includes(value));
-        loading.value = false;
-      }, { debounce: 600 });
-
-      return { args, search, results, loading, open: ref(false) };
-    },
+    setup: () => ({ args, open: ref(false) }),
     template: `
       <Button @click="open = true">Search files</Button>
-      <CommandMenu v-bind="args" v-model:open="open" v-model:search="search" :loading="loading">
-        <CommandMenuGroup>
-          <CommandMenuItem v-for="file in results" :key="file.type + file.name" icon="i-celeste-file-line" :label="file.name">
-            <template #suffix>/{{ file.type }}</template>
-          </CommandMenuItem>
-        </CommandMenuGroup>
+      <CommandMenu v-bind="args" v-model:open="open">
+        <template #default="{ results }">
+          <CommandMenuGroup>
+            <CommandMenuItem v-for="file in results" :key="file.type + file.name" icon="i-celeste-file-line" :label="file.name">
+              <template #suffix>/{{ file.type }}</template>
+            </CommandMenuItem>
+          </CommandMenuGroup>
+        </template>
         ${footer}
       </CommandMenu>
     `,
