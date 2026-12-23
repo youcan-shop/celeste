@@ -33,7 +33,6 @@ export * from './rich-editor';
 export * from './scroll-area';
 export * from './segmented-control';
 export * from './select';
-export * from './sheet';
 export * from './sidebar';
 export * from './slider';
 export * from './sonner';
