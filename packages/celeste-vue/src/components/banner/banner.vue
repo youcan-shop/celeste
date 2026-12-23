@@ -78,10 +78,10 @@ defineEmits(['dismiss']);
     display: inline-flex;
     margin-inline-start: var(--spacing-8);
     vertical-align: bottom;
+  }
 
-    :deep(.celeste-link-button.celeste-link-button) {
-      color: inherit;
-    }
+  & &-action :deep(.celeste-link-button:not(.celeste-link-button-disabled)) {
+    color: inherit;
   }
 
   &-close {
