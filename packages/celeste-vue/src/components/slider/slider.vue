@@ -17,6 +17,7 @@ const dir = useDirection(() => props.dir);
 
 <template>
   <SliderRoot
+    v-slot="{ modelValue: values }"
     v-bind="forwarded"
     :class="clsx('celeste-slider', props.class)"
     :dir="dir"
@@ -26,8 +27,9 @@ const dir = useDirection(() => props.dir);
     </SliderTrack>
 
     <SliderThumb
-      v-for="(_, key) in modelValue"
+      v-for="(_, key) in values"
       :key="key"
+      :aria-label="values?.length === 1 ? $attrs['aria-label'] as string : undefined"
       class="celeste-slider-thumb"
     />
   </SliderRoot>
@@ -35,11 +37,18 @@ const dir = useDirection(() => props.dir);
 
 <style lang="scss">
 .celeste-slider {
+  --celeste-slider-color: var(--color-primary-base);
+
   display: flex;
   position: relative;
   align-items: center;
+  cursor: pointer;
   user-select: none;
   touch-action: none;
+
+  &:hover {
+    --celeste-slider-color: var(--color-primary-darker);
+  }
 
   .celeste-slider-track {
     position: relative;
@@ -53,33 +62,47 @@ const dir = useDirection(() => props.dir);
     .celeste-slider-range {
       position: absolute;
       height: 100%;
-      border-radius: var(--radius-full) 0 0 var(--radius-full);
-      background-color: var(--color-primary-base);
+      transition: background-color var(--animation-fast) ease-out;
+      background-color: var(--celeste-slider-color);
     }
   }
 
   .celeste-slider-thumb {
+    --celeste-slider-edge: var(--color-stroke-sub-300);
+
     display: block;
+    box-sizing: border-box;
     width: 16px;
     height: 16px;
+    transition-property: background-color, box-shadow, scale;
+    transition-duration: var(--animation-fast);
+    transition-timing-function: ease-out;
     border: 5px solid var(--color-static-white);
     border-radius: var(--radius-full);
     outline: none;
-    background-color: var(--color-primary-base);
-    cursor: pointer;
-    filter: drop-shadow(0 2px 4px rgb(14 18 27 / 3%)) drop-shadow(0 6px 10px rgb(14 18 27 / 6%));
+    background-clip: padding-box;
+    background-color: var(--celeste-slider-color);
+    box-shadow:
+      0 0 0 1px var(--celeste-slider-edge),
+      0 1px 2px 1px rgb(14 18 27 / 10%);
 
-    &[style*='left: calc(0%'],
-    &[style*='right: calc(0%'] {
-      background-color: var(--color-bg-soft-200);
+    &:focus {
+      --celeste-slider-edge: var(--celeste-slider-color);
     }
+  }
 
-    &:hover {
-      cursor: grab;
-    }
+  &:active .celeste-slider-thumb:focus {
+    scale: 0.833;
+  }
 
-    &:active {
-      cursor: grabbing;
+  &[data-disabled] {
+    --celeste-slider-color: var(--color-bg-sub-300);
+
+    cursor: not-allowed;
+
+    .celeste-slider-thumb {
+      border-color: var(--color-bg-white-0);
+      box-shadow: 0 0 0 1px var(--celeste-slider-edge);
     }
   }
 }

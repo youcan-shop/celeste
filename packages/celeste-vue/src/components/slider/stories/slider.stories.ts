@@ -28,3 +28,18 @@ export const Default: Story = {
     `,
   }),
 };
+
+export const Range: Story = {
+  render: () => ({
+    components: { Slider },
+    setup: () => ({ value: ref([20, 70]) }),
+    template: `<Slider v-model="value" />`,
+  }),
+};
+
+export const Disabled: Story = {
+  render: () => ({
+    components: { Slider },
+    template: `<Slider :model-value="[50]" disabled />`,
+  }),
+};
