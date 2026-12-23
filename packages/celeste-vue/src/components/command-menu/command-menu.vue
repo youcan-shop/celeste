@@ -12,6 +12,7 @@ export interface CommandMenuProps {
   placeholder?: string;
   emptyLabel?: string;
   ignoreFilter?: boolean;
+  loading?: boolean;
 }
 
 const props = defineProps<CommandMenuProps>();
@@ -59,7 +60,7 @@ useMutationObserver(list, () => {
         @pointerleave.capture.stop
       >
         <label class="celeste-command-menu-search" @mousedown.self.prevent>
-          <i class="i-celeste-search-line" @mousedown.prevent />
+          <i :class="loading ? 'i-celeste-loader-4-line' : 'i-celeste-search-line'" @mousedown.prevent />
           <ListboxFilter
             v-model="search"
             class="celeste-command-menu-input"
@@ -70,6 +71,7 @@ useMutationObserver(list, () => {
             :aria-label="title"
             :placeholder="placeholder"
             @keydown.up.down="moved = true"
+            @keydown.enter.capture="loading && !moved && $event.stopPropagation()"
           />
         </label>
         <ListboxContent
@@ -77,6 +79,7 @@ useMutationObserver(list, () => {
           ref="list"
           class="celeste-command-menu-list"
           :aria-label="title"
+          :aria-busy="loading"
           @pointermove="moved = true"
           @mousedown.prevent
         >
@@ -88,7 +91,7 @@ useMutationObserver(list, () => {
           class="celeste-command-menu-empty"
           @mousedown.prevent
         >
-          {{ emptyLabel }}
+          <span :style="{ visibility: loading ? 'hidden' : undefined }">{{ emptyLabel }}</span>
         </div>
         <div
           v-if="$slots.footer"
@@ -122,6 +125,10 @@ useMutationObserver(list, () => {
       width: 16px;
       height: 16px;
       color: var(--color-icon-soft-400);
+    }
+
+    .i-celeste-loader-4-line {
+      animation: celeste-command-menu-spin 1s linear infinite;
     }
   }
 
@@ -189,6 +196,12 @@ useMutationObserver(list, () => {
       background-color: var(--color-bg-weak-50);
       font: inherit;
     }
+  }
+}
+
+@keyframes celeste-command-menu-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 </style>

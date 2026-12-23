@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { watchDebounced } from '@vueuse/core';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import Button from '../../button/button.vue';
 import CommandMenuGroup from '../command-menu-group.vue';
 import CommandMenuItem from '../command-menu-item.vue';
@@ -60,16 +60,20 @@ export const ServerSearch: Story = {
     setup() {
       const search = ref('');
       const results = ref(files);
+      const loading = ref(false);
+
+      watch(search, () => loading.value = true);
 
       watchDebounced(search, (value) => {
         results.value = files.filter(file => file.name.includes(value));
-      }, { debounce: 300 });
+        loading.value = false;
+      }, { debounce: 600 });
 
-      return { args, search, results, open: ref(false) };
+      return { args, search, results, loading, open: ref(false) };
     },
     template: `
       <Button @click="open = true">Search files</Button>
-      <CommandMenu v-bind="args" v-model:open="open" v-model:search="search">
+      <CommandMenu v-bind="args" v-model:open="open" v-model:search="search" :loading="loading">
         <CommandMenuGroup>
           <CommandMenuItem v-for="file in results" :key="file.type + file.name" icon="i-celeste-file-line" :label="file.name">
             <template #suffix>/{{ file.type }}</template>
