@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import type { DropdownMenuGroupProps } from 'reka-ui';
-import { DropdownMenuGroup } from 'reka-ui';
+import type { DropdownMenuRadioGroupEmits, DropdownMenuRadioGroupProps } from 'reka-ui';
+import { DropdownMenuRadioGroup, useForwardPropsEmits } from 'reka-ui';
 
-const props = defineProps<DropdownMenuGroupProps>();
+const props = defineProps<DropdownMenuRadioGroupProps>();
+const emits = defineEmits<DropdownMenuRadioGroupEmits>();
+
+const forwarded = useForwardPropsEmits(props, emits);
 </script>
 
 <template>
-  <DropdownMenuGroup class="celeste-dropdown-menu-group" v-bind="props">
+  <DropdownMenuRadioGroup class="celeste-dropdown-menu-group" v-bind="forwarded">
     <slot />
-  </DropdownMenuGroup>
+  </DropdownMenuRadioGroup>
 </template>
 
 <style lang="scss" scoped>
