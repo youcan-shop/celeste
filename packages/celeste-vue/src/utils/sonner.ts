@@ -4,7 +4,8 @@ import { markRaw } from 'vue';
 import { toast as sonner } from 'vue-sonner';
 import SonnerAlert from '@/components/sonner/sonner-alert.vue';
 
-export interface ToastOptions extends ExternalToast {
+export interface ToastOptions extends Omit<ExternalToast, 'action' | 'cancel'> {
+  action?: SonnerAlertProps['action'];
   state?: SonnerAlertProps['state'];
   variant?: SonnerAlertProps['variant'];
   size?: SonnerAlertProps['size'];
@@ -17,6 +18,7 @@ function createToast(title: string, data?: ToastOptions): string | number {
     variant = 'stroke',
     size = 'lg',
     dismissable = true,
+    action,
     ...externalToastProps
   } = data || {};
 
@@ -35,6 +37,7 @@ function createToast(title: string, data?: ToastOptions): string | number {
       variant,
       size,
       dismissable,
+      action,
       onDismiss: dismissToast,
     },
   });

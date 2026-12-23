@@ -129,6 +129,13 @@ import 'vue-sonner/style.css';
 Render `<Sonner />` once near the root, then call `toast.success('Saved')`
 anywhere. `node scripts/component.mjs toast` lists every variant and option.
 
+Pass `action` to add a button. The toast is closed after the click unless you call
+`event.preventDefault()`:
+
+```ts
+toast('Section deleted', { action: { label: 'Undo', onClick: restore } });
+```
+
 ## Verifying the setup
 
 If components render but look unstyled, the token CSS is missing. If a specific
