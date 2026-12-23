@@ -1,3 +1,6 @@
+export * from './button-group.vue';
+export { default as ButtonGroup } from './button-group.vue';
+
 export * from './button.vue';
 export { default as Button } from './button.vue';
 

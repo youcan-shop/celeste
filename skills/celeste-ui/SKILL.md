@@ -5,7 +5,7 @@ description: "Build UI with Celeste, YouCan's design system for Vue 3. Use when 
 
 # Celeste UI
 
-Celeste is YouCan's design system: 167 Vue 3 components, 355 design tokens, and
+Celeste is YouCan's design system: 168 Vue 3 components, 355 design tokens, and
 3,148 icons. This skill covers building product UI **with** Celeste, not
 contributing to the Celeste repo.
 
@@ -136,7 +136,7 @@ Semantic colours re-theme in dark mode; use these before reaching for
 
 ## Choosing a component
 
-- **Action:** `Button` by default · `FancyButton` for the page's one main CTA · `CompactButton` icon-only · `LinkButton` inline
+- **Action:** `Button` by default · `FancyButton` for the page's one main CTA · `CompactButton` icon-only · `LinkButton` inline · `ButtonGroup` joins `Button`s, also inside a `Tooltip` or `DropdownMenuTrigger` (for one choice, use `SegmentedControl`)
 - **Text input:** `TextInput` (+ `TextInputAffix` for prefixes/suffixes) · `Textarea` · `CounterInput` · `DigitInput`
 - **Choice:** `Select` · `Combobox` (searchable) · `RadioGroup` / `RadioGroupCard` · `Checkbox` / `CheckboxCard` · `Switch` · `SegmentedControl` (2–5 options)
 - **Date:** `DatePicker` · `RangePicker` · `Calendar` · `RangeCalendar` — values are `@internationalized/date` types
