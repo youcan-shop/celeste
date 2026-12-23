@@ -35,6 +35,8 @@ const dir = useDirection(() => props.dir);
 
 <style lang="scss">
 .celeste-slider {
+  --celeste-slider-color: var(--color-primary-base);
+
   display: flex;
   position: relative;
   align-items: center;
@@ -42,11 +44,15 @@ const dir = useDirection(() => props.dir);
   user-select: none;
   touch-action: none;
 
+  &:hover {
+    --celeste-slider-color: var(--color-primary-darker);
+  }
+
   .celeste-slider-track {
     position: relative;
     flex-grow: 1;
     width: 100%;
-    height: 4px;
+    height: 6px;
     overflow: hidden;
     border-radius: var(--radius-full);
     background-color: var(--color-bg-soft-200);
@@ -54,46 +60,41 @@ const dir = useDirection(() => props.dir);
     .celeste-slider-range {
       position: absolute;
       height: 100%;
-      background-color: var(--color-primary-base);
+      transition: background-color var(--animation-fast) ease-out;
+      background-color: var(--celeste-slider-color);
     }
   }
 
   .celeste-slider-thumb {
     display: block;
+    box-sizing: border-box;
     width: 16px;
     height: 16px;
-    transition: outline-width var(--animation-fast) ease-out;
+    transition-property: border-color, box-shadow, scale;
+    transition-duration: var(--animation-fast);
+    transition-timing-function: ease-out;
+    border: 4px solid var(--celeste-slider-color);
     border-radius: var(--radius-full);
-    outline: 0 solid var(--color-primary-alpha-16);
+    outline: none;
     background-color: var(--color-static-white);
-    box-shadow:
-      0 0 0 1px rgb(0 0 0 / 10%),
-      0 1px 3px rgb(0 0 0 / 22%);
-    cursor: grab;
 
-    &:hover,
     &:focus-visible {
-      outline-width: 5px;
+      box-shadow: var(--shadow-buttons-primary-focus);
     }
 
     &:active {
-      outline-width: 7px;
-      cursor: grabbing;
+      scale: 0.833;
     }
   }
 
   &[data-disabled] {
-    cursor: default;
+    --celeste-slider-color: var(--color-bg-sub-300);
 
-    .celeste-slider-range {
-      background-color: var(--color-text-disabled-300);
-    }
+    cursor: not-allowed;
 
     .celeste-slider-thumb {
-      outline: none;
-      background-color: var(--color-bg-weak-50);
-      box-shadow: 0 0 0 1px var(--color-stroke-sub-300);
-      cursor: default;
+      background-color: var(--color-bg-white-0);
+      scale: none;
     }
   }
 }
