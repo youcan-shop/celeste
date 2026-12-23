@@ -16,9 +16,14 @@ const props = defineProps<ButtonGroupProps>();
 </template>
 
 <style lang="scss" scoped>
+$stroke-map: (
+  'neutral': var(--color-bg-soft-200),
+  'primary': var(--color-primary-base),
+  'error': var(--color-state-error-base),
+);
+
 .celeste-button-group {
   display: inline-flex;
-  gap: 1px;
 
   :deep(> .celeste-button:not(:first-child)),
   :deep(> :not(:first-child) .celeste-button) {
@@ -26,7 +31,11 @@ const props = defineProps<ButtonGroupProps>();
     border-end-start-radius: 0;
 
     &.celeste-button-variant-stroke {
-      margin-inline-start: -2px;
+      margin-inline-start: -1px;
+    }
+
+    &:not(.celeste-button-variant-stroke) {
+      border-inline-start-color: color-mix(in srgb, var(--celeste-button-fg, currentcolor) 25%, transparent) !important;
     }
   }
 
@@ -36,8 +45,10 @@ const props = defineProps<ButtonGroupProps>();
     border-end-end-radius: 0;
   }
 
-  :deep(.celeste-button-intent-neutral.celeste-button-variant-stroke) {
-    border-color: var(--color-bg-soft-200) !important;
+  @each $intent, $color in $stroke-map {
+    :deep(.celeste-button-intent-#{$intent}.celeste-button-variant-stroke) {
+      border-color: $color !important;
+    }
   }
 
   :deep(.celeste-button:focus-visible) {
