@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
 import clsx from 'clsx';
-import { Sheet, SheetContent } from '@/components/sheet';
+import { Drawer, DrawerContent } from '@/components/drawer';
 import { SIDEBAR_WIDTH_MOBILE, useSidebar } from '@/composables/use-sidebar';
 
 export interface SidebarProps {
@@ -25,17 +25,16 @@ const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 </script>
 
 <template>
-  <Sheet
+  <Drawer
     v-if="isMobile"
+    :side="mobileSide"
     :open="openMobile"
     @update:open="setOpenMobile"
   >
-    <SheetContent
+    <DrawerContent
       data-sidebar="sidebar"
       data-mobile="true"
-      :side="mobileSide"
       :class="clsx('celeste-sidebar-mobile', props.class)"
-      overlay-class="celeste-sidebar-mobile-overlay"
       :style="{
         '--sidebar-width': SIDEBAR_WIDTH_MOBILE,
       }"
@@ -44,8 +43,8 @@ const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
       <div class="celeste-sidebar-mobile-content">
         <slot />
       </div>
-    </SheetContent>
-  </Sheet>
+    </DrawerContent>
+  </Drawer>
 
   <div
     v-else
@@ -91,23 +90,17 @@ const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
   color: var(--sidebar-foreground);
 }
 
-.celeste-sidebar-mobile {
+.celeste-drawer-content.celeste-sidebar-mobile[data-sidebar][data-mobile] {
   width: var(--sidebar-width);
-  padding: 0;
+  max-width: 100%;
+  border-color: var(--sidebar-border);
   background-color: var(--sidebar-background);
   color: var(--sidebar-foreground);
 }
 
-.celeste-sheet-overlay.celeste-sidebar-mobile-overlay[data-state] {
+.celeste-drawer-overlay[data-state]:has(+ .celeste-sidebar-mobile) {
   background-color: var(--sidebar-overlay);
-}
-
-.celeste-sheet-content.celeste-sidebar-mobile[data-sidebar] {
-  border-color: var(--sidebar-border);
-}
-
-.celeste-sidebar-mobile > .celeste-sheet-close {
-  display: none;
+  backdrop-filter: none;
 }
 
 .celeste-sidebar-mobile-content {
