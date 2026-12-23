@@ -19,7 +19,6 @@ const { matches } = injectCommandMenuContext();
 <template>
   <ListboxItem
     v-if="matches(label)"
-    :key="label"
     :value="label"
     :disabled="disabled"
     :as="as"

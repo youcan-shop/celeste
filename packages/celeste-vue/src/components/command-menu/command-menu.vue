@@ -26,7 +26,7 @@ const moved = ref(false);
 const { contains } = useFilter({ sensitivity: 'base' });
 
 provideCommandMenuContext({
-  matches: label => props.ignoreFilter || contains(label, search.value),
+  matches: label => props.ignoreFilter || contains(label, search.value.trim()),
 });
 
 watch(open, (value) => {
