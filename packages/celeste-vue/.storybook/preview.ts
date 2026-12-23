@@ -99,11 +99,13 @@ const preview: Preview = {
       },
     },
   },
+  initialGlobals: {
+    direction: 'ltr',
+  },
   globalTypes: {
     direction: {
       name: 'Direction',
       description: 'Text direction',
-      defaultValue: 'ltr',
       toolbar: {
         icon: 'paragraph',
         items: [
