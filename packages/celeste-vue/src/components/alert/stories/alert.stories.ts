@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { ref } from 'vue';
 import LinkButton from '../../button/link-button.vue';
 import Alert from '../alert.vue';
 
@@ -86,6 +87,39 @@ export const Error: Story = {
           <LinkButton type="gray" size="md">Cancel</LinkButton>
         </template>
       </Alert>
+    `,
+  }),
+};
+
+const banner = `
+  <template #title>Your domain expires soon</template>
+  <template #description>Renew it to keep your store online.</template>
+  <template #primary><LinkButton href="#" underline>Renew</LinkButton></template>
+`;
+
+export const Banner: Story = {
+  args: { banner: true, dismissable: true, state: 'warning' },
+
+  render: args => ({
+    components: { Alert, LinkButton },
+    setup: () => ({ args, open: ref(true) }),
+    template: `<Alert v-if="open" v-bind="args" @dismiss="open = false">${banner}</Alert>`,
+  }),
+};
+
+export const BannerVariants: Story = {
+  render: () => ({
+    components: { Alert, LinkButton },
+    setup: () => ({
+      variants: ['fill', 'light', 'lighter', 'stroke'],
+      states: ['information', 'success', 'warning', 'error', 'feature'],
+    }),
+    template: `
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <template v-for="variant in variants" :key="variant">
+          <Alert v-for="state in states" :key="state" banner :variant="variant" :state="state" dismissable>${banner}</Alert>
+        </template>
+      </div>
     `,
   }),
 };

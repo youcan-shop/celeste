@@ -142,7 +142,7 @@ Semantic colours re-theme in dark mode; use these before reaching for
 - **Date:** `DatePicker` · `RangePicker` · `Calendar` · `RangeCalendar` — values are `@internationalized/date` types
 - **Other input:** `ColorPicker` · `Slider` · `FileUploadArea` · `RichEditor`
 - **Form field:** `Label` (text goes in its slot) · `HintText` for help and error text · `hasError` on the input
-- **Status:** `StatusBadge` for a state — it draws its own icon from `state` and has no `information` state · `Badge` for a category; its `icon` shows only with `type="leading-icon"` or `"trailing-icon"` · `Tag` when removable · `Alert` for a callout · `ProgressBar` / `ProgressCircle`
+- **Status:** `StatusBadge` for a state — it draws its own icon from `state` and has no `information` state · `Badge` for a category; its `icon` shows only with `type="leading-icon"` or `"trailing-icon"` · `Tag` when removable · `Alert` for a callout, with `banner` for a full-width page notice · `ProgressBar` / `ProgressCircle`
 - **Overlay:** `Modal` (dialog) · `Sheet` (side drawer) · `Popover` · `Tooltip` · `DropdownMenu`
 - **Navigation, layout:** `Sidebar` · `TabMenu` · `Pagination` · `Accordion` for a list of titled sections · `Collapsible` for one unstyled section · `ScrollArea` · `ContentDivider`
 - **Data:** `Table` · `Avatar` for a person or a company, `AvatarGroup` for several · `BarChart` in a `ChartCard`

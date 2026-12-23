@@ -9,6 +9,7 @@ export interface AlertProps {
   variant?: 'fill' | 'light' | 'lighter' | 'stroke';
   state?: 'information' | 'success' | 'warning' | 'error' | 'feature';
   dismissable?: boolean;
+  banner?: boolean;
 }
 
 const props = withDefaults(
@@ -37,7 +38,7 @@ const ICON_MAP: Record<NonNullable<AlertProps['state']>, string> = {
     role="alert"
     class="celeste-alert"
     :class="clsx(
-      `celeste-alert--${size}`,
+      `celeste-alert--${banner ? 'banner' : size}`,
       `celeste-alert--${variant}--${state}`,
       props.class,
     )"
@@ -54,7 +55,7 @@ const ICON_MAP: Record<NonNullable<AlertProps['state']>, string> = {
             <slot name="title" />
           </h5>
           <div
-            v-if="size === 'lg' && $slots.description"
+            v-if="(banner || size === 'lg') && $slots.description"
             :id="describedby"
             class="celeste-alert-description"
           >
@@ -307,6 +308,54 @@ $alert-states: ('error' 'feature' 'warning' 'success' 'information');
       &--#{$style}--#{$state} {
         @include alert-style($style, $state);
       }
+    }
+  }
+
+  &--banner {
+    --icon-size: 20px;
+    --title-font: var(--label-sm);
+
+    display: grid;
+    grid-template-columns: 1fr auto auto 1fr;
+    padding: var(--spacing-12) var(--spacing-12) 11px;
+    border-width: 0 0 1px;
+    box-shadow: none;
+
+    .celeste-alert-icon {
+      grid-column: 2;
+      margin-inline-end: var(--spacing-12);
+    }
+
+    .celeste-alert-inner {
+      display: block;
+      font: var(--paragraph-sm);
+      line-height: 20px;
+    }
+
+    .celeste-alert-content,
+    .celeste-alert-title,
+    .celeste-alert-description {
+      display: inline;
+      line-height: inherit;
+    }
+
+    .celeste-alert-description::before {
+      content: ' ∙ ';
+    }
+
+    .celeste-alert-actions {
+      display: inline-flex;
+      margin-inline-start: var(--spacing-8);
+      vertical-align: bottom;
+
+      :deep(.celeste-link-button:not(.celeste-link-button-disabled)) {
+        color: inherit;
+      }
+    }
+
+    .celeste-alert-close {
+      justify-self: end;
+      margin-inline-start: var(--spacing-12);
     }
   }
 }
