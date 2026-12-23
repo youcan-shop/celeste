@@ -19,7 +19,10 @@ defineProps<CommandMenuGroupProps>();
 
 <style scoped lang="scss">
 .celeste-command-menu-group {
-  padding: var(--spacing-12) var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-4);
+  gap: var(--spacing-2);
 
   &:not(:has([role='option'])) {
     display: none;
@@ -31,7 +34,7 @@ defineProps<CommandMenuGroupProps>();
 }
 
 .celeste-command-menu-heading {
-  padding: var(--spacing-4) var(--spacing-12) var(--spacing-8);
+  padding: var(--spacing-6) var(--spacing-8) var(--spacing-4);
   color: var(--color-text-sub-600);
   font: var(--label-xs);
 }

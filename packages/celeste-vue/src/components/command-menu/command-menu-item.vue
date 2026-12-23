@@ -34,20 +34,22 @@ const { matches } = injectCommandMenuContext();
 <style scoped lang="scss">
 .celeste-command-menu-item {
   display: flex;
+  box-sizing: border-box;
   align-items: center;
-  padding: var(--spacing-10) var(--spacing-12);
-  border-radius: var(--radius-10);
+  min-height: 32px;
+  padding: var(--spacing-6) var(--spacing-8);
+  border-radius: var(--radius-6);
   outline: none;
   color: var(--color-text-strong-950);
   font: var(--paragraph-sm);
   text-decoration: none;
   cursor: pointer;
-  gap: var(--spacing-12);
+  gap: var(--spacing-8);
 
   i {
     flex-shrink: 0;
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     color: var(--color-icon-sub-600);
   }
 
@@ -57,7 +59,7 @@ const { matches } = injectCommandMenuContext();
 
   &[data-disabled] {
     color: var(--color-text-disabled-300);
-    cursor: default;
+    pointer-events: none;
 
     i {
       color: inherit;

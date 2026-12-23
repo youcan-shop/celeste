@@ -46,7 +46,7 @@ useMutationObserver(list, () => {
 
 <template>
   <Modal v-model:open="open">
-    <ModalContent :style="{ width: '600px', marginTop: '64px' }">
+    <ModalContent :style="{ width: '520px', marginTop: '64px', borderRadius: 'var(--radius-12)' }">
       <VisuallyHidden as-child>
         <DialogTitle>{{ title }}</DialogTitle>
       </VisuallyHidden>
@@ -56,9 +56,10 @@ useMutationObserver(list, () => {
         highlight-on-hover
         :dir="dir"
         @update:model-value="open = false"
+        @pointerleave.capture.stop
       >
-        <label class="celeste-command-menu-search">
-          <i class="i-celeste-search-line" />
+        <label class="celeste-command-menu-search" @mousedown.self.prevent>
+          <i class="i-celeste-search-line" @mousedown.prevent />
           <ListboxFilter
             v-model="search"
             class="celeste-command-menu-input"
@@ -77,6 +78,7 @@ useMutationObserver(list, () => {
           class="celeste-command-menu-list"
           :aria-label="title"
           @pointermove="moved = true"
+          @mousedown.prevent
         >
           <slot />
         </ListboxContent>
@@ -84,10 +86,15 @@ useMutationObserver(list, () => {
           v-if="emptyLabel"
           role="status"
           class="celeste-command-menu-empty"
+          @mousedown.prevent
         >
           {{ emptyLabel }}
         </div>
-        <div v-if="$slots.footer" class="celeste-command-menu-footer">
+        <div
+          v-if="$slots.footer"
+          class="celeste-command-menu-footer"
+          @mousedown.prevent
+        >
           <slot name="footer" />
         </div>
       </ListboxRoot>
@@ -99,21 +106,21 @@ useMutationObserver(list, () => {
 .celeste-command-menu {
   display: flex;
   flex-direction: column;
-  max-height: min(480px, calc(100dvh - 96px));
+  max-height: min(400px, calc(100dvh - 96px));
 
   &-search {
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    height: 48px;
-    padding-inline: var(--spacing-20);
+    height: 40px;
+    padding-inline: var(--spacing-12);
     cursor: text;
     gap: var(--spacing-8);
 
     i {
       flex-shrink: 0;
-      width: 20px;
-      height: 20px;
+      width: 16px;
+      height: 16px;
       color: var(--color-icon-soft-400);
     }
   }
@@ -138,7 +145,7 @@ useMutationObserver(list, () => {
     overflow-y: auto;
     border-top: 1px solid var(--color-stroke-soft-200);
     outline: none;
-    scroll-padding-block: var(--spacing-40) var(--spacing-12);
+    scroll-padding-block: var(--spacing-32) var(--spacing-4);
 
     &:not(:has([role='option'])) {
       display: none;
@@ -150,7 +157,7 @@ useMutationObserver(list, () => {
   }
 
   &-empty {
-    padding: var(--spacing-24) var(--spacing-20);
+    padding: var(--spacing-20) var(--spacing-12);
     border-top: 1px solid var(--color-stroke-soft-200);
     color: var(--color-text-sub-600);
     font: var(--paragraph-sm);
@@ -161,20 +168,20 @@ useMutationObserver(list, () => {
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    min-height: 48px;
-    padding-inline: var(--spacing-20);
+    min-height: 36px;
+    padding-inline: var(--spacing-12);
     border-top: 1px solid var(--color-stroke-soft-200);
     color: var(--color-text-sub-600);
     font: var(--paragraph-xs);
-    gap: var(--spacing-16);
+    gap: var(--spacing-12);
 
     :deep(kbd) {
       display: inline-flex;
       box-sizing: border-box;
       align-items: center;
       justify-content: center;
-      min-width: 20px;
-      height: 20px;
+      min-width: 18px;
+      height: 18px;
       margin-inline-end: var(--spacing-4);
       padding-inline: var(--spacing-4);
       border: 1px solid var(--color-stroke-soft-200);
