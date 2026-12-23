@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import type { AlertProps } from '../alert';
+import { useDelegatedProps } from '@/composables/use-delegated-props';
 import { Alert } from '../alert';
+import LinkButton from '../button/link-button.vue';
 
 export interface SonnerAlertProps extends /* @vue-ignore */ Partial<AlertProps> {
   title: string;
   description?: string;
+  action?: { label: string; onClick: (event: MouseEvent) => void };
   onDismiss?: () => void;
 }
 
@@ -18,16 +21,26 @@ const props = withDefaults(
   },
 );
 
+const delegatedProps = useDelegatedProps(props, 'action');
+
 function handleDismiss(): void {
   if (props.onDismiss) {
     props.onDismiss();
+  }
+}
+
+function handleAction(event: MouseEvent): void {
+  props.action?.onClick(event);
+
+  if (!event.defaultPrevented) {
+    handleDismiss();
   }
 }
 </script>
 
 <template>
   <Alert
-    v-bind="props"
+    v-bind="delegatedProps"
     class="sonner-alert"
     @dismiss="handleDismiss"
   >
@@ -36,6 +49,18 @@ function handleDismiss(): void {
     </template>
     <template v-if="props.description" #description>
       {{ props.description }}
+    </template>
+    <template v-if="props.action" #primary>
+      <LinkButton
+        as="button"
+        type="button"
+        intent="black"
+        size="md"
+        underline
+        @click="handleAction"
+      >
+        {{ props.action.label }}
+      </LinkButton>
     </template>
   </Alert>
 </template>

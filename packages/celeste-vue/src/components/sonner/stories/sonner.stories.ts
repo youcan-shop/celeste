@@ -31,6 +31,12 @@ export const Default: Story = {
         });
       };
 
+      const showToastWithAction = (): void => {
+        toast('Section deleted', {
+          action: { label: 'Undo', onClick: () => toast.info('Section restored') },
+        });
+      };
+
       const showSuccessToast = (): void => {
         toast.success('Changes saved!', {
           description: 'Your changes have been saved successfully.',
@@ -100,6 +106,7 @@ export const Default: Story = {
         args,
         showBasicToast,
         showToastWithDescription,
+        showToastWithAction,
         showSuccessToast,
         showErrorToast,
         showWarningToast,
@@ -128,6 +135,10 @@ export const Default: Story = {
               
               <Button @click="showToastWithDescription" size="sm" intent="primary">
                 With Description
+              </Button>
+
+              <Button @click="showToastWithAction" size="sm" intent="primary">
+                With Action
               </Button>
 
               <Button @click="showCustomSizing" size="sm" intent="neutral">
