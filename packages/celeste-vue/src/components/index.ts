@@ -38,6 +38,7 @@ export * from './select';
 export * from './sidebar';
 export * from './slider';
 export * from './sonner';
+export * from './stepper';
 export * from './switch';
 export * from './tab-menu';
 export * from './table';
