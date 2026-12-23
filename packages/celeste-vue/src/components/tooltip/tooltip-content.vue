@@ -20,7 +20,7 @@ export interface TooltipContentProps extends PrimitiveProps {
 const props = withDefaults(
   defineProps<TooltipContentProps>(),
   {
-    sideOffset: 12,
+    sideOffset: 6,
     variant: 'light',
     size: 'sm',
   },
@@ -62,9 +62,12 @@ function handleDismiss() {
         icon="i-celeste-close-line"
         @click="handleDismiss"
       />
-      <TooltipArrow as-child>
-        <span class="celeste-tooltip-content-arrow" />
-      </TooltipArrow>
+      <TooltipArrow
+        rounded
+        :width="12"
+        :height="6"
+        class="celeste-tooltip-content-arrow"
+      />
     </TooltipContent>
   </TooltipPortal>
 </template>
@@ -127,18 +130,8 @@ function handleDismiss() {
   }
 
   .celeste-tooltip-content-arrow {
-    --tooltip-arrow-size: 8px;
-
-    position: absolute;
-    width: var(--tooltip-arrow-size);
-    border: 1px solid transparent;
-    border-bottom-left-radius: calc(var(--radius-6) / 2);
-    background-color: var(--color-bg-white-0);
-    rotate: -45deg;
-    aspect-ratio: 1;
-    clip-path: polygon(0 0, 100% 100%, 0 100%);
-    inset-inline-start: calc(var(--tooltip-arrow-size) / 2 * -1);
-    inset-block-start: calc((var(--tooltip-arrow-size) / 2 + 1px) * -1);
+    stroke: var(--color-stroke-soft-200);
+    fill: var(--color-bg-white-0);
   }
 
   &[variant='light'] {
@@ -155,10 +148,6 @@ function handleDismiss() {
 
     .celeste-tooltip-content-description {
       color: var(--color-text-sub-600);
-    }
-
-    .celeste-tooltip-content-arrow {
-      border-color: var(--color-stroke-soft-200);
     }
   }
 
@@ -179,7 +168,8 @@ function handleDismiss() {
     }
 
     .celeste-tooltip-content-arrow {
-      background-color: var(--color-bg-strong-950);
+      stroke: var(--color-bg-strong-950);
+      fill: var(--color-bg-strong-950);
     }
   }
 
@@ -207,13 +197,6 @@ function handleDismiss() {
 
     .celeste-tooltip-content-title {
       font: var(--label-sm);
-    }
-  }
-
-  &[data-side='left'],
-  &[data-side='right'] {
-    .celeste-tooltip-content-arrow {
-      translate: calc(var(--tooltip-arrow-size) / 4 * -1) 0;
     }
   }
 

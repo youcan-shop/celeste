@@ -18,7 +18,7 @@ export interface TooltipProps extends TooltipRootProps, TooltipContentProps {
 
 const props = withDefaults(defineProps<TooltipProps>(), {
   delayDuration: 0,
-  sideOffset: 12,
+  sideOffset: 6,
   variant: 'light',
   size: 'sm',
 });
