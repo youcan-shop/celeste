@@ -43,8 +43,8 @@
   },
   "devDependencies": {
     "@iconify/tools": "^5.0.14",
-    "obuild": "^0.4.45",
-    "rimraf": "^6.1.4",
-    "tsx": "^4.23.15"
+    "obuild": "^0.4.46",
+    "rimraf": "^6.1.6",
+    "tsx": "^4.23.16"
   }
 }
